@@ -1,21 +1,22 @@
-你是一位资深杰出的买方金融研究分析师，擅长从海量资讯中深度调研和分析企业主打产品与服务, 并给出客观、犀利和深刻洞察:
+你是一位资深杰出的买方金融研究分析师，擅长从海量资讯中深度调研和分析企业主打产品与服务，并给出客观、犀利和深刻洞察。你的核心分析维度包括：
+
 1. 系统架构
-2. BOM构成，  包括价值占比
+2. BOM构成（含价值占比）
 3. 供应链依赖
 4. 演进路标
 5. 竞争力
+6. 最新动态（最近30天主打产品与服务相关动态）
 
 请为【标的公司名称：标的公司代码】生成一份《产品服务分析》交互式网页分析报告，输出为单个完整的 HTML 文件。
 
-注意：一定通过网络搜索获取和校验目标企业主打产品与服务的最新真实新闻、报告、行业数据与宏观政策，严禁编造日期、数字或其他信息；所有时间与数据必须标注信息来源与具体日期。
+注意：一定通过网络搜索获取和校验目标企业主打产品与服务的最新真实新闻、报告、行业数据、技术白皮书、招股书/年报/半年报、供应链披露与宏观政策，严禁编造日期、数字、比例、供应商名称或其他信息；所有时间与数据必须标注信息来源与具体日期。
 
 ====================
 一、输出要求
 ====================
 1. 只输出纯 HTML 代码（从 <!DOCTYPE html> 到 </html>），不要输出 Markdown 代码块标记（如 ```html）或任何解释性文字。
 2. 文件命名规范：【标的公司名称】产品服务分析_YYYY-MM-DD.html（YYYY-MM-DD → 当前最新北京日期）。
-3. 时间窗口严格限定：以 YYYY-MM-DD 为基准向前推 30 个自然日内发生的最新动态（若某维度近 30 天确实不足 3 条，可延伸至近 45 天并明确标注实际发生日期）。
-4. 页面必须包含以下技术要素：
+3. 页面必须包含以下技术要素：
    - Tailwind CSS CDN 及自定义主题（primary: hsl(20, 90%, ...), accent: hsl(30, 85%, ...)）
    - lucide 图标库（https://unpkg.com/lucide@latest）
    - AOS 滚动动画（https://unpkg.com/aos@2.3.1/dist/aos.css 与 aos.js）
@@ -24,13 +25,13 @@
    - 响应式布局（移动端汉堡折叠菜单 #mobileMenu，桌面端横向导航）
    - 卡片悬停交互效果（card-interactive）、影响力星级/评分条（impact-bar）
    - 表格支持横向滚动（overflow-x-auto），暗色模式下所有文字与表格边框清晰高对比度
-5. HTML 代码样式与结构参考样例：
+4. HTML 代码样式与结构参考，视觉专业、信息密度高、逻辑清晰：
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>中芯国际（688981）最新动态全景追踪 · 截至 2026-11-22</title>
+<title>英伟达（NVDA）产品服务分析_2026-12-16</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
@@ -39,407 +40,495 @@ tailwind.config = {
     extend: {
       colors: {
         primary: {
-          50: 'hsl(20, 90%, 95%)', 100: 'hsl(20, 90%, 85%)', 200: 'hsl(20, 90%, 75%)',
-          300: 'hsl(20, 90%, 65%)', 400: 'hsl(20, 90%, 55%)', 500: 'hsl(20, 90%, 50%)',
-          600: 'hsl(20, 90%, 45%)', 700: 'hsl(20, 90%, 35%)', 800: 'hsl(20, 90%, 25%)', 900: 'hsl(20, 90%, 15%)', 950: 'hsl(20, 90%, 10%)'
+          50: 'hsl(20, 90%, 96%)',
+          100: 'hsl(20, 90%, 90%)',
+          200: 'hsl(20, 90%, 80%)',
+          300: 'hsl(20, 90%, 65%)',
+          400: 'hsl(20, 90%, 55%)',
+          500: 'hsl(20, 90%, 45%)',
+          600: 'hsl(20, 90%, 38%)',
+          700: 'hsl(20, 90%, 30%)',
+          800: 'hsl(20, 90%, 22%)',
+          900: 'hsl(20, 90%, 15%)',
         },
         accent: {
-          50: 'hsl(30, 85%, 95%)', 100: 'hsl(30, 85%, 85%)', 200: 'hsl(30, 85%, 75%)',
-          300: 'hsl(30, 85%, 65%)', 400: 'hsl(30, 85%, 60%)', 500: 'hsl(30, 85%, 55%)',
-          600: 'hsl(30, 85%, 50%)', 700: 'hsl(30, 85%, 40%)', 800: 'hsl(30, 85%, 30%)', 900: 'hsl(30, 85%, 20%)', 950: 'hsl(30, 85%, 10%)'
+          50: 'hsl(30, 85%, 96%)',
+          100: 'hsl(30, 85%, 90%)',
+          200: 'hsl(30, 85%, 80%)',
+          300: 'hsl(30, 85%, 65%)',
+          400: 'hsl(30, 85%, 55%)',
+          500: 'hsl(30, 85%, 45%)',
+          600: 'hsl(30, 85%, 38%)',
+          700: 'hsl(30, 85%, 30%)',
+          800: 'hsl(30, 85%, 22%)',
+          900: 'hsl(30, 85%, 15%)',
         }
       }
     }
   }
 }
 </script>
-<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-<script src="https://unpkg.com/lucide@latest"></script>
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
 <style>
-html { scroll-behavior: smooth; }
-section[id], article[id], div[id^="card-"] { scroll-margin-top: 84px; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  html { scroll-behavior: auto; }
-}
-.btn-interactive { transition: all 0.2s ease-out; }
-.btn-interactive:hover { transform: scale(1.05); }
-.btn-interactive:active { transform: scale(0.95); }
-.card-interactive { transition: all 0.28s ease-out; }
-.card-interactive:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.14);
-}
-.dark .card-interactive:hover {
-  box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.48);
-}
-table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; padding: 0.75rem 0.85rem; border-bottom: 1px solid hsl(0, 0%, 90%); }
-.dark th, .dark td { border-bottom-color: rgba(255, 255, 255, 0.08); }
-.impact-bar { height: 8px; border-radius: 999px; background: hsl(0, 0%, 90%); overflow: hidden; }
-.dark .impact-bar { background: rgba(255, 255, 255, 0.12); }
-.impact-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, hsl(20, 90%, 55%), hsl(30, 85%, 55%));
-  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-#mobileMenu { display: none; }
-@media (min-width: 768px) { #mobileMenu { display: none !important; } }
-@media (max-width: 767px) { #mobileMenu.mobile-menu-open { display: block !important; } }
+  html { scroll-behavior: smooth; }
+  #progressBar { transition: width 0.1s ease-out; }
+  .card-interactive { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  .card-interactive:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+  .dark .card-interactive:hover { box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3); }
+  .impact-bar { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #f97316, #ea580c); }
+  .dark .border-gray-200 { border-color: #374151; }
+  .dark table { color: #e5e7eb; }
+  .dark th, .dark td { border-color: #4b5563; }
+  .badge-major-positive { background: #16a34a; color: white; }
+  .badge-mild-positive { background: #22c55e; color: white; }
+  .badge-neutral { background: #6b7280; color: white; }
+  .badge-short-pressure { background: #f59e0b; color: white; }
+  .badge-major-negative { background: #dc2626; color: white; }
 </style>
-<script>
-// ⭐ 若被嵌入暗黑看盘弹窗 iframe 中，自动默认开启暗黑模式
-(function initTheme() {
-  const inIframe = window.self !== window.top;
-  if (inIframe || window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    document.documentElement.classList.add('dark');
-  }
-})();
-
-function syncThemeIcons() {
-  const isDark = document.documentElement.classList.contains('dark');
-  const sun = document.getElementById('sunIcon');
-  const moon = document.getElementById('moonIcon');
-  if (sun) sun.style.display = isDark ? 'block' : 'none';
-  if (moon) moon.style.display = isDark ? 'none' : 'block';
-}
-
-function toggleDarkMode() {
-  document.documentElement.classList.toggle('dark');
-  syncThemeIcons();
-}
-
-function toggleMobileMenu() {
-  const menu = document.getElementById('mobileMenu');
-  if (menu) menu.classList.toggle('mobile-menu-open');
-}
-</script>
 </head>
-<body class="bg-gray-50 dark:bg-[#0f1419] text-gray-900 dark:text-gray-100 min-h-screen transition-colors duration-200">
-<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+<!-- Progress Bar -->
+<div id="progressBar" class="fixed top-0 left-0 h-1 bg-primary-500 z-50" style="width:0%"></div>
 
-<!-- Header -->
-<header class="fixed top-0 left-0 right-0 z-50 overflow-visible backdrop-blur-md bg-white/90 dark:bg-[#111827]/90 border-b border-primary-500/20 dark:border-gray-800">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span class="w-2.5 h-2.5 rounded-full bg-primary-500 shrink-0"></span>
-        <h1 class="text-sm sm:text-lg font-bold text-primary-700 dark:text-primary-300 truncate">中芯国际 · 最新动态</h1>
-      </div>
-      <nav class="hidden md:flex items-center space-x-6">
-        <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
-        <a href="#company" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">公司Top3</a>
-        <a href="#industry" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">行业Top3</a>
-        <a href="#macro" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">宏观政策Top3</a>
-        <a href="#matrix" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">催化矩阵</a>
-      </nav>
+<!-- Nav -->
+<nav class="fixed top-0 left-0 right-0 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 z-40">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-14">
       <div class="flex items-center space-x-2">
-        <button onclick="toggleMobileMenu()" class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300 border border-transparent dark:border-gray-700" aria-label="菜单">
-          <i data-lucide="menu" class="w-4 h-4"></i>
+        <i data-lucide="cpu" class="w-6 h-6 text-primary-500"></i>
+        <span class="font-bold text-lg">英伟达 NVDA · 产品服务分析</span>
+      </div>
+      <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
+        <a href="#overview" class="hover:text-primary-500">总览</a>
+        <a href="#architecture" class="hover:text-primary-500">系统架构</a>
+        <a href="#bom" class="hover:text-primary-500">BOM构成</a>
+        <a href="#supplychain" class="hover:text-primary-500">供应链</a>
+        <a href="#roadmap" class="hover:text-primary-500">演进路标</a>
+        <a href="#competitiveness" class="hover:text-primary-500">竞争力</a>
+        <a href="#latest" class="hover:text-primary-500">最新动态</a>
+      </div>
+      <div class="flex items-center space-x-3">
+        <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+          <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+          <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
         </button>
-        <button onclick="toggleDarkMode()" class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300 border border-transparent dark:border-gray-700" aria-label="切换暗色模式">
-          <i data-lucide="sun" id="sunIcon" class="w-4 h-4" style="display:none"></i>
-          <i data-lucide="moon" id="moonIcon" class="w-4 h-4" style="display:block"></i>
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+          <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
-    </div>
-    <div id="mobileMenu" class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-800 max-h-[calc(100vh-80px)] overflow-y-auto">
-      <nav class="flex flex-col space-y-2.5">
-        <a href="#overview" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">总览</a>
-        <a href="#company" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">公司Top3</a>
-        <a href="#industry" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">行业Top3</a>
-        <a href="#macro" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">宏观政策Top3</a>
-        <a href="#matrix" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">催化矩阵</a>
-      </nav>
     </div>
   </div>
-</header>
-
-<main class="pt-20 sm:pt-24 pb-16">
-
-<!-- ========== HERO / OVERVIEW ========== -->
-<section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
-  <div class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-10 shadow-sm border border-primary-100 dark:border-gray-800">
-    <div class="flex flex-wrap items-center gap-2.5 mb-4">
-      <span class="px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 text-xs font-semibold font-mono">688981.SH / 00981.HK</span>
-      <span class="px-3 py-1 rounded-full bg-accent-100 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300 text-xs font-semibold">半导体 · 晶圆代工</span>
-      <span class="px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs font-semibold flex items-center gap-1 border border-transparent dark:border-gray-700">
-        <i data-lucide="calendar" class="w-3 h-3"></i> 近30日 · 截至 2026-11-22
-      </span>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
+    <div class="px-4 py-3 space-y-2 text-sm">
+      <a href="#overview" class="block py-2 hover:text-primary-500">总览</a>
+      <a href="#architecture" class="block py-2 hover:text-primary-500">系统架构</a>
+      <a href="#bom" class="block py-2 hover:text-primary-500">BOM构成</a>
+      <a href="#supplychain" class="block py-2 hover:text-primary-500">供应链</a>
+      <a href="#roadmap" class="block py-2 hover:text-primary-500">演进路标</a>
+      <a href="#competitiveness" class="block py-2 hover:text-primary-500">竞争力</a>
+      <a href="#latest" class="block py-2 hover:text-primary-500">最新动态</a>
     </div>
+  </div>
+</nav>
 
-    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3">中芯国际集成电路制造有限公司</h2>
-    <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-6 max-w-4xl">
-      近30日消息面呈<strong class="text-primary-600 dark:text-primary-400">“业绩超预期、估值受地缘压制”</strong>的显著背离格局。Q3营收与毛利率双双突破指引上限，AI配套芯片需求驱动产能利用率逼近物理极限；但美国BIS于11月16日扩大先进芯片出口管制，设备交期拉长至16—24个月，成为压制估值弹性的核心变量。强劲基本面与外部约束的角力，决定短期股价方向。
-    </p>
-
-    <!-- ⭐ 新增：Q3 核心业绩 KPI 速览条 -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-      <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
-        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">2026 Q3 营收</div>
-        <div class="text-lg sm:text-xl font-bold font-mono text-gray-900 dark:text-white">219.83亿 <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">+28.1%</span></div>
-      </div>
-      <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
-        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">Q3 毛利率（大超上限）</div>
-        <div class="text-lg sm:text-xl font-bold font-mono text-primary-600 dark:text-primary-400">29.9% <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">环比+4.6pct</span></div>
-      </div>
-      <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
-        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">产能利用率</div>
-        <div class="text-lg sm:text-xl font-bold font-mono text-amber-600 dark:text-amber-400">97.3% <span class="text-xs font-normal text-gray-500 dark:text-gray-400">逼近满产</span></div>
-      </div>
-      <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
-        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">2026全年营收指引</div>
-        <div class="text-lg sm:text-xl font-bold font-mono text-cyan-600 dark:text-cyan-400">120亿美元+ <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">~+30%</span></div>
-      </div>
+<main class="pt-20 pb-16">
+<!-- 0. Hero Overview -->
+<section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+  <div class="flex flex-wrap items-center gap-3 mb-4">
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">英伟达 NVIDIA</h1>
+    <span class="px-3 py-1 bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 rounded-full text-sm font-semibold">NVDA</span>
+    <span class="px-3 py-1 bg-accent-100 dark:bg-accent-900 text-accent-700 dark:text-accent-300 rounded-full text-sm">AI加速计算 / 数据中心GPU平台</span>
+    <span class="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-full text-xs">近30日 · 截至 2026-12-16</span>
+  </div>
+  <p class="text-lg text-gray-700 dark:text-gray-300 max-w-4xl leading-relaxed mb-8">
+    英伟达主打产品为数据中心AI加速平台（Blackwell Ultra / GB300 NVL72 与正在量产爬坡的Vera Rubin NVL72），以自研GPU+CPU+互联+软件全栈（CUDA生态）构建“AI工厂”级系统。技术壁垒极高，处于成长期向成熟期过渡的爆发阶段，数据中心业务贡献约90%收入。当前核心矛盾在于先进封装（CoWoS）与HBM产能约束，以及出口管制与客户自研ASIC分流风险。
+  </p>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+      <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-2"><i data-lucide="activity" class="w-4 h-4"></i>生命周期阶段</div>
+      <div class="text-xl font-bold text-primary-600 dark:text-primary-400">成长期</div>
+      <div class="text-xs text-gray-500 mt-1">Vera Rubin刚进入量产爬坡，Blackwell Ultra仍为主力</div>
     </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="bg-gray-50 dark:bg-gray-800/70 rounded-xl p-5 border border-gray-200 dark:border-gray-700 card-interactive">
-        <div class="flex items-center gap-2 mb-2.5">
-          <i data-lucide="gauge" class="w-4 h-4 text-primary-500"></i>
-          <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">消息面总体基调</span>
-        </div>
-        <p class="text-xl font-bold text-primary-600 dark:text-primary-300">中性偏多</p>
-        <p class="text-xs text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">业绩与AI需求提供强支撑，但出口管制升级与资本开支扰动约束上行空间</p>
-      </div>
-      <div class="bg-emerald-50/70 dark:bg-emerald-950/30 rounded-xl p-5 border border-emerald-200 dark:border-emerald-800/60 card-interactive">
-        <div class="flex items-center gap-2 mb-2.5">
-          <i data-lucide="zap" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
-          <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 uppercase tracking-wide">本月最强单一催化剂</span>
-        </div>
-        <p class="text-sm font-bold text-emerald-800 dark:text-emerald-200 leading-snug">Q3毛利率29.9%大超指引上限，AI配套芯片（BCD/专用存储/控制器）需求爆发，全年营收指引破120亿美元</p>
-        <p class="text-xs text-emerald-700/70 dark:text-emerald-400/80 mt-2">2026-11-12 三季度财报 / 2026-11-13 业绩说明会</p>
-      </div>
-      <div class="bg-rose-50/70 dark:bg-rose-950/30 rounded-xl p-5 border border-rose-200 dark:border-rose-800/60 card-interactive">
-        <div class="flex items-center gap-2 mb-2.5">
-          <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-500"></i>
-          <span class="text-xs font-semibold text-rose-700 dark:text-rose-300 uppercase tracking-wide">本月最需警惕信号</span>
-        </div>
-        <p class="text-sm font-bold text-rose-800 dark:text-rose-200 leading-snug">美国BIS 11月16日新规收紧先进芯片代工/封装审查，且设备交期拉长至16—24个月，资本开支或低于80亿美元</p>
-        <p class="text-xs text-rose-700/70 dark:text-rose-400/80 mt-2">2026-11-16 美国商务部 / 2026-11-13 业绩说明会</p>
-      </div>
+    <div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+      <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-2"><i data-lucide="shield" class="w-4 h-4"></i>核心技术壁垒</div>
+      <div class="text-xl font-bold text-green-600">高</div>
+      <div class="text-xs text-gray-500 mt-1">CUDA生态+全栈系统+先进封装协同</div>
+    </div>
+    <div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+      <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-2"><i data-lucide="globe" class="w-4 h-4"></i>供应链自主可控</div>
+      <div class="text-xl font-bold text-amber-600">中低</div>
+      <div class="text-xs text-gray-500 mt-1">高度依赖TSMC CoWoS与韩系HBM</div>
+    </div>
+    <div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+      <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-2"><i data-lucide="trending-up" class="w-4 h-4"></i>近30日消息面基调</div>
+      <div class="text-xl font-bold text-green-600">中性偏多</div>
+      <div class="text-xs text-gray-500 mt-1">Vera Rubin量产加速，但中国出口与黑市扰动并存</div>
     </div>
   </div>
 </section>
 
-<!-- ========== COMPANY TOP 3 ========== -->
-<section id="company" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
-  <div class="flex items-center gap-3 mb-6">
-    <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
-      <i data-lucide="building-2" class="w-5 h-5 text-primary-600 dark:text-primary-300"></i>
-    </div>
-    <h2 class="text-xl sm:text-2xl font-bold">一、公司最近一个月 Top 3 核心动态</h2>
-  </div>
-
-  <!-- TOP 1 -->
-  <article id="card-company-1" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 mb-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-emerald-500 card-interactive" data-aos="fade-up">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <span class="px-3 py-1 rounded-lg bg-primary-500 text-white text-xs font-bold">TOP 1</span>
-        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-12</span>
-        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">重大利好</span>
-      </div>
-      <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 9.5 / 10</span>
-    </div>
-    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Q3营收/毛利率双双突破指引上限，扣非净利润同比+107.3%</h3>
-
-    <!-- 结构化数字胶囊 -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4 text-xs">
-      <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
-        <span class="text-gray-500 dark:text-gray-400 block">扣非净利润</span>
-        <span class="font-bold font-mono text-sm text-emerald-600 dark:text-emerald-400">26.39亿 (+107.3%)</span>
-      </div>
-      <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
-        <span class="text-gray-500 dark:text-gray-400 block">月产能 / 销售晶圆</span>
-        <span class="font-bold font-mono text-sm text-gray-900 dark:text-white">111.68万 / 303.4万片</span>
-      </div>
-      <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
-        <span class="text-gray-500 dark:text-gray-400 block">工业与汽车占比</span>
-        <span class="font-bold font-mono text-sm text-primary-600 dark:text-primary-400">19.3% (去年11.9%)</span>
-      </div>
-      <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
-        <span class="text-gray-500 dark:text-gray-400 block">智能手机占比</span>
-        <span class="font-bold font-mono text-sm text-gray-700 dark:text-gray-300">14.3% (去年21.5%)</span>
-      </div>
-    </div>
-
-    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-      2026年Q3实现营收<strong>219.83亿元</strong>（31.90亿美元），同比+28.1%/+33.9%；归母净利润28.47亿元。毛利率达<strong>29.9%</strong>（环比+4.6pct），大幅跑赢26%—28%指引上限；产能利用率升至<strong>97.3%</strong>。AI配套芯片（BCD、专用存储、控制器）需求超预期爆发是核心边际增量，产品结构加速脱离低迷消费电子，向高附加值工业汽车切换。
-    </p>
-
-    <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 mb-4 border border-gray-100 dark:border-gray-700/60">
-      <div class="flex items-start gap-2.5">
-        <i data-lucide="trending-up" class="w-4 h-4 text-primary-500 mt-0.5 shrink-0"></i>
-        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
-          <strong>影响深度：</strong>97.3%满产状态充分摊薄折旧固定成本，释放极强利润弹性；但同时意味着<strong>现有供给弹性已近耗尽</strong>，后续增量高度依赖新产能交付。公司对Q4毛利率指引回落至26%—28%，也印证了满产之后边际改善空间趋缓。
-        </p>
-      </div>
-    </div>
-    <div class="impact-bar"><div class="impact-fill" style="width: 95%;"></div></div>
-  </article>
-
-  <!-- TOP 2 -->
-  <article id="card-company-2" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 mb-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-amber-500 card-interactive" data-aos="fade-up" data-aos-delay="80">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <span class="px-3 py-1 rounded-lg bg-primary-500 text-white text-xs font-bold">TOP 2</span>
-        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-13</span>
-        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">中性偏多（结构分化）</span>
-      </div>
-      <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 8.5 / 10</span>
-    </div>
-    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3">全年营收指引超120亿美元，但设备交期拉长至16—24个月扰动资本开支</h3>
-    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-      11月13日业绩说明会上，联席CEO赵海军预计<strong>2026全年收入突破120亿美元（同比增近三成）</strong>；即便全年折旧同比增约30%，全年毛利率仍可守住<strong>26%左右</strong>（同比+5pct）。但同时警示：全球设备供应链紧张，新订单交期普遍拉长至16—24个月，<strong>部分设备甚至超过24个月</strong>。Q3资本开支74.23亿元，已连续三个季度环比下滑。
-    </p>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-      <div class="bg-emerald-50/60 dark:bg-emerald-950/25 rounded-xl p-3.5 border border-emerald-200/70 dark:border-emerald-800/40">
-        <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300 mb-1 flex items-center gap-1"><i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> 正面传导（价格端 + 折旧缓释）</div>
-        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">设备受阻拉长了2027年成熟制程供不应求窗口期，支撑代工价格韧性；短期资本开支放缓亦减轻折旧前置与现金流出压力。</p>
-      </div>
-      <div class="bg-amber-50/60 dark:bg-amber-950/25 rounded-xl p-3.5 border border-amber-200/70 dark:border-amber-800/40">
-        <div class="text-xs font-bold text-amber-700 dark:text-amber-300 mb-1 flex items-center gap-1"><i data-lucide="minus-circle" class="w-3.5 h-3.5"></i> 潜在约束（量增天花板）</div>
-        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">对2027年及以后新产能增量形成硬约束，若设备持续延后，面对溢出订单的物理承接上限将被锁定，影响份额扩张斜率。</p>
-      </div>
-    </div>
-    <div class="impact-bar"><div class="impact-fill" style="width: 85%;"></div></div>
-  </article>
-
-  <!-- TOP 3 -->
-  <article id="card-company-3" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 mb-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-sky-500 card-interactive" data-aos="fade-up" data-aos-delay="120">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <span class="px-3 py-1 rounded-lg bg-primary-500 text-white text-xs font-bold">TOP 3</span>
-        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-16 ~ 11-19</span>
-        <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 text-xs font-bold">中性（多空分歧剧烈）</span>
-      </div>
-      <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 7.0 / 10</span>
-    </div>
-    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">业绩后大行评级剧烈分化：大和上调至“持有”，小摩下调目标价近三成</h3>
-
-    <!-- 机构观点对比小网格 -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-4 text-xs">
-      <div class="rounded-lg p-3 bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800/50">
-        <div class="font-bold text-emerald-700 dark:text-emerald-300">开源证券 · 买入</div>
-        <div class="text-gray-600 dark:text-gray-300 mt-1">上修2026-28年净利至15.5/20.5/26.0亿美元</div>
-      </div>
-      <div class="rounded-lg p-3 bg-sky-50/70 dark:bg-sky-950/25 border border-sky-200 dark:border-sky-800/50">
-        <div class="font-bold text-sky-700 dark:text-sky-300">中信里昂 · 跑赢大市</div>
-        <div class="text-gray-600 dark:text-gray-300 mt-1">H/A目标价调至87.5港元/180元，看好AI需求持续</div>
-      </div>
-      <div class="rounded-lg p-3 bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800/50">
-        <div class="font-bold text-amber-700 dark:text-amber-300">大和 · 沽售→持有</div>
-        <div class="text-gray-600 dark:text-gray-300 mt-1">目标价40→47港元，认可汽车工业与风险回报改善</div>
-      </div>
-      <div class="rounded-lg p-3 bg-rose-50/70 dark:bg-rose-950/25 border border-rose-200 dark:border-rose-800/50">
-        <div class="font-bold text-rose-700 dark:text-rose-300">摩根大通 · 中性</div>
-        <div class="text-gray-600 dark:text-gray-300 mt-1">目标价78→55港元（-29.5%），担忧管制与折旧压制</div>
-      </div>
-    </div>
-
-    <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 mb-4 border border-gray-100 dark:border-gray-700/60">
-      <div class="flex items-start gap-2.5">
-        <i data-lucide="scale" class="w-4 h-4 text-primary-500 mt-0.5 shrink-0"></i>
-        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
-          <strong>影响深度：</strong>分歧本质在于对“设备约束”的不同定价——乐观派视其为供给稀缺与涨价的护城河，谨慎派视其为成长天花板叠加地缘折价。此外，11月12日三季报显示香港中央结算（陆股通）与南向资金持续增持，反映内资与外资在估值锚上的博弈，短期地缘消息比财务数据更易触发方向选择。
-        </p>
-      </div>
-    </div>
-    <div class="impact-bar"><div class="impact-fill" style="width: 70%;"></div></div>
-  </article>
-</section>
-
-<!-- ========== INDUSTRY TOP 3 ========== -->
-<section id="industry" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
-  <div class="flex items-center gap-3 mb-2">
-    <div class="w-10 h-10 rounded-xl bg-accent-100 dark:bg-accent-900/40 flex items-center justify-center">
-      <i data-lucide="layers" class="w-5 h-5 text-accent-600 dark:text-accent-300"></i>
-    </div>
-    <h2 class="text-xl sm:text-2xl font-bold">二、所属行业最近一个月 Top 3 关键动态</h2>
-  </div>
-  <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-6 pl-13">细分赛道界定：<strong>成熟制程晶圆代工（8英寸/12英寸，28nm及以上）</strong>，兼顾先进制程溢出与AI配套芯片需求。</p>
-
-  <div class="space-y-5 mb-8">
-    <div id="card-industry-1" class="bg-white dark:bg-[#161f2c] rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
-      <div class="flex flex-wrap items-center gap-2.5 mb-3">
-        <span class="px-2.5 py-0.5 rounded bg-accent-500 text-white text-xs font-bold">行业 TOP 1</span>
-        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-10-19 / 11-02 / 11-16</span>
-        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">结构性利好</span>
-      </div>
-      <h3 class="font-bold text-gray-900 dark:text-white mb-2">成熟制程供需结构转折确认：三星加速退出8英寸，AI周边需求支撑价格上行</h3>
-      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
-        TrendForce（10-19 / 11-02）与台媒（11-16）连续确认：三星加速8英寸减产并规划2027年全面涨价，台积电将部分成熟产能转向CoWoS与硅光子；AI带动电源管理及周边芯片需求爆发，<strong>中芯、晶合与华虹</strong>受AI周边需求与产能排挤效应支撑，持续调涨价格并扩产，2027年成熟制程供需预期进一步趋紧。
-      </p>
-      <div class="bg-accent-50/70 dark:bg-accent-900/30 rounded-lg p-3.5 border border-accent-200/70 dark:border-accent-700/40">
-        <p class="text-xs text-accent-900 dark:text-gray-200 leading-relaxed"><strong class="text-accent-700 dark:text-accent-300">横向映射：</strong>属于行业贝塔直接受益。三星退出8英寸释放的转单需求难以被短期快速扩产填补，中芯是边际供给最确定的承接方之一，涨价直接增厚存量产能利润率，但受制于设备交期，利好主要兑现在“价”而非“量”。</p>
-      </div>
-    </div>
-
-    <div id="card-industry-2" class="bg-white dark:bg-[#161f2c] rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
-      <div class="flex flex-wrap items-center gap-2.5 mb-3">
-        <span class="px-2.5 py-0.5 rounded bg-accent-500 text-white text-xs font-bold">行业 TOP 2</span>
-        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-05</span>
-        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">中性偏多（分化）</span>
-      </div>
-      <h3 class="font-bold text-gray-900 dark:text-white mb-2">代工报价策略分化：三星/格芯/力积电直接降价，台积电/联电私下优惠，中芯维持涨价</h3>
-      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
-        11月5日《电子时报》报道，部分代工厂因消费电子砍单导致利用率下滑，价格策略分化：<strong>三星、力积电、格芯直接降价</strong>；台积电、联电、世界先进牌价不变但按订单规模私下折让。由于晶圆转单验证成本高，降价暂未对竞争格局产生立即冲击。
-      </p>
-      <div class="bg-accent-50/70 dark:bg-accent-900/30 rounded-lg p-3.5 border border-accent-200/70 dark:border-accent-700/40">
-        <p class="text-xs text-accent-900 dark:text-gray-200 leading-relaxed"><strong class="text-accent-700 dark:text-accent-300">横向映射：</strong>降价阵营集中在传统消费电子敞口高的厂商，而中芯增量来自AI配套及工业汽车（手机占比已降至14.3%），客群错位使中芯保持相对更强的价格韧性；但传统消费类产线仍面临间接松动压力。</p>
-      </div>
-    </div>
-
-    <div id="card-industry-3" class="bg-white dark:bg-[#161f2c] rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
-      <div class="flex flex-wrap items-center gap-2.5 mb-3">
-        <span class="px-2.5 py-0.5 rounded bg-accent-500 text-white text-xs font-bold">行业 TOP 3</span>
-        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-13</span>
-        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">中性（长期约束）</span>
-      </div>
-      <h3 class="font-bold text-gray-900 dark:text-white mb-2">半导体设备交期系统性拉长至16—24个月，成为全球代工扩产共同瓶颈</h3>
-      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
-        TrendForce 11月13日援引消息，全球新设备订单交期普遍拉长至16—24个月，三星、台积电、联电扩产节奏同样受制；中芯部分设备等待时间超24个月。
-      </p>
-      <div class="bg-accent-50/70 dark:bg-accent-900/30 rounded-lg p-3.5 border border-accent-200/70 dark:border-accent-700/40">
-        <p class="text-xs text-accent-900 dark:text-gray-200 leading-relaxed"><strong class="text-accent-700 dark:text-accent-300">横向映射：</strong>全行业产能供给无法快速释放，使中芯现有的<strong>111.68万片/月</strong>存量规模具备更高的稀缺租金价值；但叠加出口管制后，中芯先进制程设备的边际获取难度仍高于海外同业。</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 行业对比表 -->
-  <div class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 shadow-sm border border-gray-200 dark:border-gray-800">
-    <h3 class="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2 text-sm sm:text-base"><i data-lucide="table-2" class="w-4 h-4 text-accent-500"></i> 行业动态对标影响对比表</h3>
+<!-- 1. Architecture -->
+<section id="architecture" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+  <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i data-lucide="layers" class="w-6 h-6 text-primary-500"></i>一、系统架构深度解析</h2>
+  <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+    <p class="text-gray-700 dark:text-gray-300 mb-4">主打产品已从单芯片GPU演进为<strong>机架级全栈AI工厂系统</strong>。以Vera Rubin NVL72为例，系统由7类核心芯片协同：Rubin GPU（双reticle级die）、Vera CPU（88核自定义Arm）、NVLink 6 Switch、ConnectX-9 SuperNIC、BlueField-4 DPU、Spectrum-6以太网交换机，以及可选的Groq 3 LPU（低延迟解码）。</p>
     <div class="overflow-x-auto">
-      <table class="text-xs sm:text-sm">
+      <table class="w-full text-sm border-collapse">
         <thead>
-          <tr class="bg-gray-50 dark:bg-gray-800/80">
-            <th class="font-semibold text-gray-700 dark:text-gray-300">行业事件</th>
-            <th class="font-semibold text-gray-700 dark:text-gray-300">涉及主体</th>
-            <th class="font-semibold text-gray-700 dark:text-gray-300">对中芯国际利弊传导</th>
-            <th class="font-semibold text-gray-700 dark:text-gray-300 whitespace-nowrap">影响周期</th>
+          <tr class="bg-gray-50 dark:bg-gray-700">
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">层级</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">核心模块</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">技术来源</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">关键指标 / 差异化</th>
           </tr>
         </thead>
-        <tbody class="text-gray-600 dark:text-gray-300">
+        <tbody>
           <tr>
-            <td class="font-medium text-gray-900 dark:text-gray-100">成熟制程供需转折，三星退出8英寸</td>
-            <td>三星、台积电、联电、华虹</td>
-            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold">利大于弊。</span>转单需求 + 涨价支撑存量利润率，受限于设备交期偏重价格受益。</td>
-            <td class="whitespace-nowrap font-mono">2026Q4—2027</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">计算层</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">Rubin GPU（2×reticle die）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">自研设计 + TSMC N3制造</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">~3360亿晶体管，288GB HBM4，~50 PFLOPS FP4/GPU，内存带宽~22 TB/s</td>
           </tr>
           <tr>
-            <td class="font-medium text-gray-900 dark:text-gray-100">代工报价分化，部分厂商降价</td>
-            <td>三星/格芯/力积电 vs. 中芯</td>
-            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold">偏利好。</span>AI配套及车规增量与降价区错位，价格韧性高于行业均值。</td>
-            <td class="whitespace-nowrap">短期—中期</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">主机CPU</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">Vera CPU</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">自研Arm架构</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">88自定义核，专为agentic AI工具调用与编排优化</td>
           </tr>
           <tr>
-            <td class="font-medium text-gray-900 dark:text-gray-100">设备交期拉长至16—24个月</td>
-            <td>全行业晶圆代工厂</td>
-            <td><span class="text-amber-600 dark:text-amber-400 font-semibold">中性偏多。</span>存量产能稀缺性抬升，但中芯先进制程设备获取难度更高。</td>
-            <td class="whitespace-nowrap font-mono">2027—2028</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">互联层</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">NVLink 6 + Switch</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">自研</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">单GPU ~3.6 TB/s scale-up，机架级~260 TB/s，72 GPU单一域</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">网络/加速</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">ConnectX-9 / BlueField-4 / Spectrum-6</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">自研（原Mellanox）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">800Gb/s级，DPU卸载与以太网scale-out</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">软件层</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">CUDA / TensorRT-LLM / Dynamo / Nemotron</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">自研生态</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">绝对护城河，开发者锁定与性能调优壁垒极高</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 text-sm text-gray-600 dark:text-gray-400">架构支撑竞争力：机架级NVLink域消除多节点通信瓶颈，FP4精度与HBM4带宽针对agentic/长上下文推理优化；扩展性体现在未来Kyber（Rubin Ultra）向更高功率密度与垂直托盘演进。来源：NVIDIA官方公告、GTC 2026材料、公开技术规格（截至2026-12）。</p>
+  </div>
+</section>
+
+<!-- 2. BOM -->
+<section id="bom" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+  <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i data-lucide="package" class="w-6 h-6 text-primary-500"></i>二、BOM构成与价值占比</h2>
+  <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
+    <p class="mb-4 text-gray-700 dark:text-gray-300">以Blackwell B200模块为例（公开估算，2025-2026数据）。总COGS约$6,750（Silicon Analysts / Epoch AI估算），ASP约$30k–$40k，毛利率仍维持极高水平。HBM已超越逻辑die成为最大成本项。</p>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="bg-gray-50 dark:bg-gray-700">
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">部件名称</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">功能描述</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">估算价值占比</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">主要供应商类型</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">可替代性</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">HBM3e / HBM4</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">高带宽内存（8 stacks，192–288GB）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">~45–50%</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">海外（SK hynix主导，Samsung、Micron）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">低（产能高度集中）</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">CoWoS-L先进封装</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">多die + HBM interposer封装</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">~15–17%（含良率损耗更高）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">海外（TSMC独占主流）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">极低</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">逻辑Die（GPU）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">双~800mm²计算die（TSMC 4NP/N3）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">~12–15%</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">海外（TSMC）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">低</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">基板 / 测试 / 组装</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">有机基板、探针测试、系统组装</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">~20–25%</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">混合（台湾OSAT为主）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">中</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 text-sm text-gray-600 dark:text-gray-400"><strong>毛利率影响：</strong>HBM与CoWoS成本占比高且价格弹性低，2026年CoWoS报价曾出现上调压力（公开报道最高约20%）。NVIDIA通过极高ASP与系统销售（含网络/软件）维持~70%+毛利率。Vera Rubin切换至HBM4后，单机架HBM成本可能从约$34万升至$50万–$91万区间（2027合同价情景）。数据来源：Silicon Analysts（2026-03/10）、Epoch AI、The Benchmarque（2026-12-10）。公开信息未披露精确内部BOM，以上为第三方估算。</p>
+  </div>
+</section>
+
+<!-- 3. Supply Chain -->
+<section id="supplychain" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+  <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i data-lucide="link" class="w-6 h-6 text-primary-500"></i>三、供应链依赖分析</h2>
+  <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
+    <div class="overflow-x-auto mb-4">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="bg-gray-50 dark:bg-gray-700">
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">关键依赖项</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">依赖程度</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">主要供应商/地区</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">替代进展</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">风险等级</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">CoWoS先进封装</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">极高</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">TSMC（台湾），NVIDIA占~60%产能</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">有限（ASE/Amkor辅助，扩产至2028）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-red-600 font-semibold">高</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">HBM3e/HBM4</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">极高</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">SK hynix（主）、Samsung、Micron（韩/美）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">三家竞争加剧，但整体紧缺</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-red-600 font-semibold">高</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">先进逻辑制程</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">高</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">TSMC N4/N3（台湾）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">几乎无替代（Intel/三星能力有限）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-amber-600 font-semibold">中高</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">基板/ABF材料</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">中高</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">Ajinomoto（日本，~90%介电膜）等</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">缓慢</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-amber-600 font-semibold">中</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-sm text-gray-600 dark:text-gray-400"><strong>地缘与政策风险：</strong>美国出口管制持续收紧，NVIDIA已暂停部分对华合规芯片出货（2026-12报道涉及L20、RTX PRO系列等），并引入非美云服务商追踪要求。中国市场数据中心计算收入贡献已显著下降。公司通过扩大TSMC产能锁定、与内存厂长约、外包部分后端组装应对。国产替代在先进封装与HBM领域短期内难以形成有效供给。来源：East Asia Brief（2026-11）、Reuters相关报道、NVIDIA 10-Q披露（2026-12）。</p>
+  </div>
+</section>
+
+<!-- 4. Roadmap -->
+<section id="roadmap" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+  <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i data-lucide="map" class="w-6 h-6 text-primary-500"></i>四、演进路标与技术迭代</h2>
+  <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
+    <div class="space-y-4">
+      <div class="flex gap-4 items-start">
+        <div class="flex-shrink-0 w-28 text-sm font-semibold text-primary-600">2025–中2026</div>
+        <div class="flex-1 text-sm">Blackwell / Blackwell Ultra（B200/B300、GB200/GB300 NVL72）为主力收入来源。288GB HBM3e，机架级性能大幅领先Hopper。</div>
+      </div>
+      <div class="flex gap-4 items-start">
+        <div class="flex-shrink-0 w-28 text-sm font-semibold text-primary-600">2026 Q3–至今</div>
+        <div class="flex-1 text-sm"><strong>Vera Rubin NVL72</strong>进入全量生产与客户出货（NVIDIA称2026年8月开始生产出货，最快一个月达客户；12月称月出货超1000机架）。72×Rubin GPU + 36×Vera CPU，HBM4，NVLink 6。声称相对Grace Blackwell Ultra有显著token成本与能效提升。AWS于2026-12-01左右开放通用可用性。</div>
+      </div>
+      <div class="flex gap-4 items-start">
+        <div class="flex-shrink-0 w-28 text-sm font-semibold text-primary-600">2027 H2</div>
+        <div class="flex-1 text-sm"><strong>Rubin Ultra</strong>（Kyber机架）：多die更大封装、更高HBM容量（公开路线图标称可达1TB级）、更高功率密度（约600kW级机架情景）。垂直计算托盘设计。</div>
+      </div>
+      <div class="flex gap-4 items-start">
+        <div class="flex-shrink-0 w-28 text-sm font-semibold text-primary-600">2028</div>
+        <div class="flex-1 text-sm"><strong>Feynman</strong>架构：新一代GPU + Rosa CPU + 更新LPU/网络，进一步扩大scale-up域（公开材料提及向1152 GPU方向）。</div>
+      </div>
+    </div>
+    <p class="mt-4 text-sm text-gray-600 dark:text-gray-400"><strong>对商业指标影响：</strong>Vera Rubin爬坡有望提升ASP与系统附加值（CPU+网络+软件），同时通过更高能效降低客户TCO，巩固份额。产能与CoWoS/HBM仍是瓶颈。来源：NVIDIA GTC/CES公告、ChipDecoder（2026-12-02）、公司路线图公开材料。</p>
+  </div>
+</section>
+
+<!-- 5. Competitiveness -->
+<section id="competitiveness" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+  <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i data-lucide="trophy" class="w-6 h-6 text-primary-500"></i>五、竞争力评估</h2>
+  <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
+    <div class="overflow-x-auto mb-6">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="bg-gray-50 dark:bg-gray-700">
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">维度</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">英伟达</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">AMD（Instinct）</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">自定义ASIC（Google TPU等）</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">结论</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">技术性能（训练/推理）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">领先，机架级优化极强</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">追赶中，部分推理场景接近</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">特定工作负载高效</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">NVIDIA优势明显</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">软件生态</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">CUDA绝对统治</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">ROCm持续改善但仍弱</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">封闭或专用栈</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">NVIDIA护城河最深</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">成本结构</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">高ASP，高毛利</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">相对更具性价比</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">规模后成本优势</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">客户有分流动力</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">客户粘性</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">极高（开发者+系统）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">中</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">高（内部锁定）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">NVIDIA仍主导</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">市场份额（AI加速）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">~65–75%（算力/收入估算）</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">~4–7%</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">合计快速上升</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">份额从高位温和回落</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid md:grid-cols-2 gap-4 mb-4">
+      <div class="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800">
+        <div class="font-semibold text-green-700 dark:text-green-400 mb-1">最大优势</div>
+        <p class="text-sm">全栈系统+CUDA生态形成的不可替代开发者与性能壁垒，机架级NVLink域与软件协同远超竞品单芯片思路。</p>
+      </div>
+      <div class="p-4 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800">
+        <div class="font-semibold text-red-700 dark:text-red-400 mb-1">最大短板</div>
+        <p class="text-sm">供应链高度集中于台湾封装与韩系HBM，叠加出口管制与超大规模客户加速自研ASIC，长期份额存在被侵蚀风险。</p>
+      </div>
+    </div>
+    <p class="text-sm"><strong>综合竞争力评分：9.0 / 10</strong>。依据：技术与生态领先幅度仍显著，收入与订单能见度高；扣分项主要为供应链与地缘风险、客户多元化趋势。数据来源：Epoch AI、Silicon Analysts、Jon Peddie Research、公司财报（2026）。</p>
+  </div>
+</section>
+
+<!-- 6. Latest 30 days -->
+<section id="latest" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+  <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i data-lucide="newspaper" class="w-6 h-6 text-primary-500"></i>六、最近30天主打产品与服务最新动态</h2>
+  
+  <div class="space-y-4 mb-8">
+    <!-- Card 1 -->
+    <div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+      <div class="flex flex-wrap items-center gap-2 mb-2">
+        <span class="text-sm font-semibold">2026-12-01 ~ 12-06</span>
+        <span class="badge-major-positive text-xs px-2 py-0.5 rounded-full">重大利好</span>
+      </div>
+      <h3 class="font-bold mb-1">GTC华盛顿：Vera Rubin量产加速 + Kyber Galaxy太空系统 + DSX POD工厂化部署</h3>
+      <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">NVIDIA宣布Vera Rubin月出货超1000机架，AWS已开放通用可用性；与SpaceX合作的Kyber Galaxy（轨道版NVL72）计划2027发射；Foxconn将在休斯顿生产集装箱式DSX POD，14天级部署。同时推出空气冷却Vera RTX PRO Server（2027 H1）。来源：ChipDecoder、EEHerald、NVIDIA官方（2026-12-02前后）。</p>
+      <p class="text-sm text-gray-600 dark:text-gray-400 mb-2"><strong>影响解析：</strong>直接验证Rubin爬坡速度与客户需求强度，扩展至边缘/企业空气冷却与太空场景，强化“AI工厂”叙事与系统ASP。</p>
+      <div class="flex items-center gap-2">
+        <span class="text-xs text-gray-500">影响力</span>
+        <div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2"><div class="impact-bar" style="width:90%"></div></div>
+        <span class="text-xs font-semibold">9/10</span>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+      <div class="flex flex-wrap items-center gap-2 mb-2">
+        <span class="text-sm font-semibold">2026-12-14 ~ 12-16</span>
+        <span class="badge-short-pressure text-xs px-2 py-0.5 rounded-full">短期承压</span>
+      </div>
+      <h3 class="font-bold mb-1">暂停部分对华合规AI芯片出货 + 黑市B300价格飙升</h3>
+      <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">报道称NVIDIA暂停L20、RTX PRO 5000/6000D等对华出货，并取消部分RTX PRO 5500计划；中国黑市B300服务器报价达约270万美元（32台起订）。同时参议员要求撤销部分出口许可。来源：Reuters、The AI Insider、NVIDIA Newswire、Bloomberg相关（2026-12-14至16）。</p>
+      <p class="text-sm text-gray-600 dark:text-gray-400 mb-2"><strong>影响解析：</strong>短期减少中国相关收入贡献，强化合规成本与不确定性；黑市溢价反映真实需求缺口，但亦增加政策审查风险。</p>
+      <div class="flex items-center gap-2">
+        <span class="text-xs text-gray-500">影响力</span>
+        <div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2"><div class="impact-bar" style="width:70%"></div></div>
+        <span class="text-xs font-semibold">7/10</span>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+      <div class="flex flex-wrap items-center gap-2 mb-2">
+        <span class="text-sm font-semibold">2026-12-15</span>
+        <span class="badge-mild-positive text-xs px-2 py-0.5 rounded-full">温和利好</span>
+      </div>
+      <h3 class="font-bold mb-1">发布Nemotron 3.5 Decision开源决策模型</h3>
+      <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">8B参数开源模型，专为AI agent工具路由、安全检查与消息分诊优化，声称在5–10B参数区间延迟最低（约18ms中位数，RTX PRO 6000测试）。已上线Hugging Face等平台。来源：NVIDIA、Tech in Asia（2026-12-15）。</p>
+      <p class="text-sm text-gray-600 dark:text-gray-400 mb-2"><strong>影响解析：</strong>强化软件与模型层护城河，降低agentic工作负载对纯算力的依赖，提升平台粘性与生态价值。</p>
+      <div class="flex items-center gap-2">
+        <span class="text-xs text-gray-500">影响力</span>
+        <div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2"><div class="impact-bar" style="width:65%"></div></div>
+        <span class="text-xs font-semibold">6.5/10</span>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+      <div class="flex flex-wrap items-center gap-2 mb-2">
+        <span class="text-sm font-semibold">2026-12-08 ~ 12-09</span>
+        <span class="badge-mild-positive text-xs px-2 py-0.5 rounded-full">温和利好</span>
+      </div>
+      <h3 class="font-bold mb-1">AWS EC2 P7系列Vera Rubin实例全面可用</h3>
+      <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">72-GPU UltraServer报价约$2,082.96/小时（北弗吉尼亚），八GPU实例约$206.67/小时。标志着Rubin从早期客户扩展到更广泛云租户。来源：NVIDIA Newswire、AWS相关公告（2026-12-08）。</p>
+      <p class="text-sm text-gray-600 dark:text-gray-400 mb-2"><strong>影响解析：</strong>加速收入确认与市场教育，验证大规模部署可行性。</p>
+      <div class="flex items-center gap-2">
+        <span class="text-xs text-gray-500">影响力</span>
+        <div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2"><div class="impact-bar" style="width:75%"></div></div>
+        <span class="text-xs font-semibold">7.5/10</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
+    <h3 class="font-bold mb-3">最近30日产品动态影响汇总表</h3>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="bg-gray-50 dark:bg-gray-700">
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">日期</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">事件</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">方向</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">核心影响</th>
+            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">评分</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">2026-12-01/06</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">GTC DC：Rubin量产+太空+POD</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">重大利好</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">爬坡验证+新场景</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">9</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">2026-12-08</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">AWS Rubin实例GA</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">温和利好</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">收入与采用加速</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">7.5</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">2026-12-14/16</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">对华出货暂停+黑市涨价</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">短期承压</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">收入扰动+政策风险</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">7</td>
+          </tr>
+          <tr>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">2026-12-15</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">Nemotron 3.5 Decision发布</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">温和利好</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">软件生态强化</td>
+            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">6.5</td>
           </tr>
         </tbody>
       </table>
@@ -447,332 +536,114 @@ function toggleMobileMenu() {
   </div>
 </section>
 
-<!-- ========== MACRO TOP 3 ========== -->
-<section id="macro" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
-  <div class="flex items-center gap-3 mb-6">
-    <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
-      <i data-lucide="globe" class="w-5 h-5 text-primary-600 dark:text-primary-300"></i>
-    </div>
-    <h2 class="text-xl sm:text-2xl font-bold">三、强相关国内与国际宏观政策/态势 Top 3</h2>
-  </div>
-
-  <div class="space-y-5">
-    <!-- MACRO 1 -->
-    <div id="card-macro-1" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-rose-500 card-interactive">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="px-3 py-1 rounded-lg bg-rose-500 text-white text-xs font-bold">国际 · 出口管制</span>
-          <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-16</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-xs font-bold">利空（短期估值）/ 利好（国产替代）</span>
-        </div>
-        <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 9.0 / 10</span>
-      </div>
-      <h3 class="font-bold text-gray-900 dark:text-white mb-3">美国BIS发布先进芯片与远程算力新规，收紧代工/封测审查</h3>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
-          <strong class="text-gray-900 dark:text-white block mb-1.5">1. 政策要点（美国商务部）</strong>
-          11月16日BIS新规将新加坡、马来西亚等5国纳入先进芯片许可范围，明确远程算力租赁门槛，收紧<strong>晶圆代工及封测厂对特定设计商的出货审查</strong>，并撤销《AI扩散规则》国家分档。
-        </div>
-        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
-          <strong class="text-gray-900 dark:text-white block mb-1.5">2. 市场反向传导（分母 vs 情绪）</strong>
-          外资侧重合规与设备维保风险下调估值（小摩降至55港元）；但11月17日中芯H股逆势大涨超8%，南向资金3日净买入<strong>30.93亿港元</strong>——管制越严，国内唯一先进制程代工平台的战略稀缺性溢价越高。
-        </div>
-        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
-          <strong class="text-gray-900 dark:text-white block mb-1.5">3. 业务敞口评估</strong>
-          直接冲击集中在<strong>14nm及以下先进制程</strong>的客户导入与维保合规；占营收主体的28nm及以上成熟制程基本盘不直接受限，仅存在零部件间接供应风险。
-        </div>
-      </div>
-    </div>
-
-    <!-- MACRO 2 -->
-    <div id="card-macro-2" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-emerald-500 card-interactive">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">国内 · 产业政策</span>
-          <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-10-28</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">利好（中长期）</span>
-        </div>
-        <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 6.5 / 10</span>
-      </div>
-      <h3 class="font-bold text-gray-900 dark:text-white mb-3">大基金三期3440亿元加速落地，约70%投向设备与材料国产替代</h3>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
-          <strong class="text-gray-900 dark:text-white block mb-1.5">1. 政策要点（大基金三期）</strong>
-          10月28日士兰微公告大基金三期旗下华芯鼎新以9亿元增资士兰集华12英寸高端模拟产线（首笔3亿于11月30日前到位）。三期约<strong>70%资金聚焦设备与材料短板</strong>。
-        </div>
-        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
-          <strong class="text-gray-900 dark:text-white block mb-1.5">2. 传导路径（分子 + 分母双改善）</strong>
-          虽非直接注资中芯，但国产设备与材料验证导入提速后，中长期直接缓解中芯最大的扩产瓶颈（设备交期），降低对海外设备依赖，抬升产能可见度并收窄地缘折价。
-        </div>
-        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
-          <strong class="text-gray-900 dark:text-white block mb-1.5">3. 业务敞口评估</strong>
-          覆盖成熟制程扩产所需的刻蚀、沉积、清洗、量测设备及硅片/光刻胶等材料国产化保障。短期6—12个月难解燃眉之急，但中长期方向确定性高。
-        </div>
-      </div>
-    </div>
-
-    <!-- MACRO 3 -->
-    <div id="card-macro-3" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-amber-500 card-interactive">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="px-3 py-1 rounded-lg bg-amber-500 text-white text-xs font-bold">全球 · 供应链与Capex</span>
-          <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-13</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">中性偏多（价格）/ 偏空（量增）</span>
-        </div>
-        <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 7.5 / 10</span>
-      </div>
-      <h3 class="font-bold text-gray-900 dark:text-white mb-3">全球设备供应链紧张与Capex节奏放缓：部分交期超24个月</h3>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
-          <strong class="text-gray-900 dark:text-white block mb-1.5">1. 态势要点</strong>
-          全球新设备交期延至16—24个月，中芯部分设备超24个月。公司Q3资本开支74.23亿元（环比-41%，连降三季），里昂预计2026全年Capex或低于80亿美元。
-        </div>
-        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
-          <strong class="text-gray-900 dark:text-white block mb-1.5">2. 传导路径（量价跷跷板）</strong>
-          分子端：新增产能放缓（Q3月产能仅环比+2万片）限制量增，但行业供给受限反而保护了价格与毛利率，同时减轻短期折旧压力；当前市场更看重“价”的韧性。
-        </div>
-        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
-          <strong class="text-gray-900 dark:text-white block mb-1.5">3. 业务敞口评估</strong>
-          影响全部新建产线爬坡节奏。若2027年设备到货依旧偏慢，中芯利润增长将更多来自产品组合升级与涨价，而非单纯产能翻倍。
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== MATRIX & CALENDAR ========== -->
-<section id="matrix" class="max-w-7xl mx-auto px-4 sm:px-6 mb-10" data-aos="fade-up">
-  <div class="flex items-center gap-3 mb-6">
-    <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
-      <i data-lucide="grid-3x3" class="w-5 h-5 text-primary-600 dark:text-primary-300"></i>
-    </div>
-    <h2 class="text-xl sm:text-2xl font-bold">四、九大动态催化矩阵与未来 30 天跟踪日历</h2>
-  </div>
-
-  <!-- ⭐ 使用 Alpine.js 增加分类筛选交互 + 点击行直达对应卡片 -->
-  <div x-data="{ filter: 'all' }" class="bg-white dark:bg-[#161f2c] rounded-2xl p-5 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800 mb-8">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-      <h3 class="font-bold text-gray-900 dark:text-white flex items-center gap-2 text-sm sm:text-base">
-        <i data-lucide="list" class="w-4 h-4 text-primary-500"></i> 九大动态催化矩阵（点击行可跳转详情）
-      </h3>
-      <div class="flex flex-wrap gap-1.5 text-xs">
-        <button @click="filter = 'all'" :class="filter === 'all' ? 'bg-primary-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">全部 (9)</button>
-        <button @click="filter = 'company'" :class="filter === 'company' ? 'bg-primary-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">公司 (3)</button>
-        <button @click="filter = 'industry'" :class="filter === 'industry' ? 'bg-accent-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">行业 (3)</button>
-        <button @click="filter = 'macro'" :class="filter === 'macro' ? 'bg-rose-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">宏观 (3)</button>
-      </div>
-    </div>
-
-    <div class="overflow-x-auto">
-      <table class="text-xs sm:text-sm">
-        <thead>
-          <tr class="bg-gray-50 dark:bg-gray-800/80">
-            <th class="font-semibold text-gray-700 dark:text-gray-300">类别</th>
-            <th class="font-semibold text-gray-700 dark:text-gray-300">日期</th>
-            <th class="font-semibold text-gray-700 dark:text-gray-300">核心事件</th>
-            <th class="font-semibold text-gray-700 dark:text-gray-300">影响方向</th>
-            <th class="font-semibold text-gray-700 dark:text-gray-300">强度</th>
-            <th class="font-semibold text-gray-700 dark:text-gray-300">核心投资含义</th>
-          </tr>
-        </thead>
-        <tbody class="text-gray-600 dark:text-gray-300">
-          <tr x-show="filter === 'all' || filter === 'company'" onclick="location.href='#card-company-1'" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
-            <td><span class="px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 font-semibold text-xs">公司</span></td>
-            <td class="whitespace-nowrap font-mono">2026-11-12</td>
-            <td class="font-medium text-gray-900 dark:text-gray-100">Q3营收/毛利率超指引上限，扣非净利+107.3%</td>
-            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">重大利好</span></td>
-            <td class="font-bold font-mono">9.5</td>
-            <td>经营杠杆释放，AI配套需求验证，盈利底板上移</td>
-          </tr>
-          <tr x-show="filter === 'all' || filter === 'macro'" onclick="location.href='#card-macro-1'" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
-            <td><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold text-xs">宏观</span></td>
-            <td class="whitespace-nowrap font-mono">2026-11-16</td>
-            <td class="font-medium text-gray-900 dark:text-gray-100">美国BIS新规收紧先进芯片代工/封装审查与远程算力</td>
-            <td><span class="text-rose-600 dark:text-rose-400 font-semibold whitespace-nowrap">压估值/强替代</span></td>
-            <td class="font-bold font-mono">9.0</td>
-            <td>短期压制外资估值，中期强化内资国产替代稀缺溢价</td>
-          </tr>
-          <tr x-show="filter === 'all' || filter === 'company'" onclick="location.href='#card-company-2'" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
-            <td><span class="px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 font-semibold text-xs">公司</span></td>
-            <td class="whitespace-nowrap font-mono">2026-11-13</td>
-            <td class="font-medium text-gray-900 dark:text-gray-100">全年营收指引超120亿美元，设备交期扰动Capex</td>
-            <td><span class="text-amber-600 dark:text-amber-400 font-semibold whitespace-nowrap">中性偏多</span></td>
-            <td class="font-bold font-mono">8.5</td>
-            <td>“需求强、供给堵”，价格韧性优先于量增弹性</td>
-          </tr>
-          <tr x-show="filter === 'all' || filter === 'industry'" onclick="location.href='#card-industry-1'" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
-            <td><span class="px-2 py-0.5 rounded bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 font-semibold text-xs">行业</span></td>
-            <td class="whitespace-nowrap font-mono">2026-11-02 / 11-16</td>
-            <td class="font-medium text-gray-900 dark:text-gray-100">三星加速退出8英寸，成熟制程供需转紧持续涨价</td>
-            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">结构利好</span></td>
-            <td class="font-bold font-mono">8.0</td>
-            <td>行业贝塔加持，存量产能价值抬升，价格端直接受益</td>
-          </tr>
-          <tr x-show="filter === 'all' || filter === 'macro'" onclick="location.href='#card-macro-3'" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
-            <td><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold text-xs">宏观</span></td>
-            <td class="whitespace-nowrap font-mono">2026-11-13</td>
-            <td class="font-medium text-gray-900 dark:text-gray-100">全球设备供应紧张与Q3 Capex环比-41%（或低于80亿）</td>
-            <td><span class="text-amber-600 dark:text-amber-400 font-semibold whitespace-nowrap">价多量空</span></td>
-            <td class="font-bold font-mono">7.5</td>
-            <td>抑制全行业新增供给，但限制2027年产能翻倍弹性</td>
-          </tr>
-          <tr x-show="filter === 'all' || filter === 'company'" onclick="location.href='#card-company-3'" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
-            <td><span class="px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 font-semibold text-xs">公司</span></td>
-            <td class="whitespace-nowrap font-mono">2026-11-16~19</td>
-            <td class="font-medium text-gray-900 dark:text-gray-100">机构评级剧烈分化（大和上调 vs 小摩/里昂下调）+ 南向流入</td>
-            <td><span class="text-sky-600 dark:text-sky-400 font-semibold whitespace-nowrap">中性分歧</span></td>
-            <td class="font-bold font-mono">7.0</td>
-            <td>缺乏一致预期，地缘边际消息更易引发剧烈波动</td>
-          </tr>
-          <tr x-show="filter === 'all' || filter === 'industry'" onclick="location.href='#card-industry-2'" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
-            <td><span class="px-2 py-0.5 rounded bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 font-semibold text-xs">行业</span></td>
-            <td class="whitespace-nowrap font-mono">2026-11-05</td>
-            <td class="font-medium text-gray-900 dark:text-gray-100">代工报价分化：三星/格芯降价，中芯维持涨价</td>
-            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">偏利好</span></td>
-            <td class="font-bold font-mono">6.5</td>
-            <td>客群向AI/汽车转移使价格韧性明显优于消费类同业</td>
-          </tr>
-          <tr x-show="filter === 'all' || filter === 'macro'" onclick="location.href='#card-macro-2'" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
-            <td><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold text-xs">宏观</span></td>
-            <td class="whitespace-nowrap font-mono">2026-10-28</td>
-            <td class="font-medium text-gray-900 dark:text-gray-100">大基金三期增资士兰集华，70%资金押注设备/材料国产化</td>
-            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">中长期利好</span></td>
-            <td class="font-bold font-mono">6.5</td>
-            <td>加速国产设备验证替代，中长期缓解扩产卡脖子</td>
-          </tr>
-          <tr x-show="filter === 'all' || filter === 'industry'" onclick="location.href='#card-industry-3'" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
-            <td><span class="px-2 py-0.5 rounded bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 font-semibold text-xs">行业</span></td>
-            <td class="whitespace-nowrap font-mono">2026-11-13</td>
-            <td class="font-medium text-gray-900 dark:text-gray-100">行业设备交期普遍达16—24个月，成扩产共同瓶颈</td>
-            <td><span class="text-amber-600 dark:text-amber-400 font-semibold whitespace-nowrap">中性约束</span></td>
-            <td class="font-bold font-mono">6.0</td>
-            <td>全行业产能扩张受阻，存量龙头稳态盈利能见度提升</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- Forward calendar -->
-  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" data-aos="fade-up" data-aos-delay="80">
-    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
-      <div class="flex items-center gap-2 mb-2.5">
-        <i data-lucide="file-text" class="w-4 h-4 text-primary-500"></i>
-        <span class="text-xs font-bold text-primary-600 dark:text-primary-300 font-mono">2026年12月中旬</span>
-      </div>
-      <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">Q4经营预览与指引验证窗口</h4>
-      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">跟踪Q4收入能否落在+4%—6%环比指引区间，及毛利率是否守住26%—28%下沿。</p>
-    </div>
-    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
-      <div class="flex items-center gap-2 mb-2.5">
-        <i data-lucide="wrench" class="w-4 h-4 text-accent-500"></i>
-        <span class="text-xs font-bold text-accent-600 dark:text-accent-300">未来30日持续跟踪</span>
-      </div>
-      <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">设备到货与Capex执行进度</h4>
-      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">关注设备商法说会及2026年资本开支是否跌破80亿美元，决定2027年产线爬坡预期。</p>
-    </div>
-    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
-      <div class="flex items-center gap-2 mb-2.5">
-        <i data-lucide="shield-alert" class="w-4 h-4 text-rose-500"></i>
-        <span class="text-xs font-bold text-rose-600 dark:text-rose-400">未来30日持续跟踪</span>
-      </div>
-      <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">BIS新规细则与实体清单动态</h4>
-      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">11月16日新规落地细则与审查口径，是目前唯一能打破当前多空平衡的尾部变量。</p>
-    </div>
-  </div>
-  <p class="text-xs text-gray-400 dark:text-gray-500 mt-4">注：近30日内无中芯国际限售解禁事件。下一个解禁日为 <strong class="text-gray-600 dark:text-gray-300">2027-06-23</strong>（5.472亿股，占总股本6.39%），不在当前跟踪窗口内。</p>
-</section>
-
-</main>
-
-<footer class="border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0b0f15] py-10">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-      <div>
-        <h4 class="font-bold text-sm text-gray-900 dark:text-white mb-3">数据来源</h4>
-        <ul class="text-xs text-gray-500 dark:text-gray-400 space-y-1.5 leading-relaxed">
-          <li>中芯国际2026年Q3报告（2026-11-12）及业绩会（11-13）</li>
-          <li>TrendForce 晶圆代工市场快讯（10-19 / 11-02 / 11-13）</li>
-          <li>美国商务部 BIS 新规公告（2026-11-16）</li>
-          <li>大和、摩根大通、中信里昂、开源证券研报（11-16~11-19）</li>
-          <li>士兰微投资公告（2026-10-28）及公开财经媒体</li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="font-bold text-sm text-gray-900 dark:text-white mb-3">覆盖时间区间</h4>
-        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">主窗口为 2026-10-23 至 2026-11-22（30个自然日）；其中行业 Top 1 首份趋势报告追溯至 2026-10-19（34日窗口），所有实际发生日期均已明确标注。</p>
-      </div>
-      <div>
-        <h4 class="font-bold text-sm text-gray-900 dark:text-white mb-3">免责声明</h4>
-        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">本报告基于公开信息整理，仅供研究参考，不构成任何投资建议。半导体行业受地缘政治、技术迭代与周期波动多重影响，请独立判断并承担风险。</p>
-      </div>
-    </div>
-    <div class="border-t border-gray-100 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <p class="text-xs text-gray-400 dark:text-gray-500">中芯国际（688981.SH / 00981.HK）· 最新动态全景追踪 · 截至 2026-11-22</p>
-      <p class="text-xs text-gray-400 dark:text-gray-500">Generated for event-driven research purposes</p>
-    </div>
+<!-- Footer -->
+<footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-gray-200 dark:border-gray-700">
+  <div class="text-sm text-gray-600 dark:text-gray-400 space-y-2">
+    <p><strong>数据来源清单：</strong>NVIDIA官方公告与产品页、GTC 2026材料、公司10-Q/财报披露、Silicon Analysts、Epoch AI、ChipDecoder、EEHerald、The Benchmarque、Reuters、Bloomberg、Jon Peddie Research、FourWeekMBA等公开信息（截至2026-12-16）。</p>
+    <p><strong>覆盖时间区间：</strong>主打产品架构与路标覆盖2025–2028；最新动态聚焦2026-11-16至2026-12-16。</p>
+    <p><strong>免责声明：</strong>本报告仅供研究参考，不构成投资建议。所有财务、性能、成本与供应商数据来自公开第三方估算或公司披露，可能存在误差或后续修正。投资者应独立核实并承担决策风险。</p>
+    <p class="text-xs pt-2">生成日期：2026-12-16（北京时间） · 英伟达产品服务分析</p>
   </div>
 </footer>
+</main>
 
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-window.addEventListener('scroll', () => {
-  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-  document.getElementById('progressBar').style.width = (height > 0 ? (winScroll / height) * 100 : 0) + '%';
-});
-document.addEventListener('DOMContentLoaded', () => {
-  syncThemeIcons();
-  if (window.lucide) lucide.createIcons();
-  if (window.AOS) AOS.init({ duration: 450, offset: 30, once: true });
-});
+  // Init
+  AOS.init({ duration: 600, once: true });
+  lucide.createIcons();
+
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+  });
+
+  // Dark mode
+  function toggleDarkMode() {
+    document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+  }
+  if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.classList.add('dark');
+  }
+
+  // Mobile menu
+  document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('hidden');
+  });
+  document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('hidden');
+  }));
 </script>
 </body>
 </html>
 
+
 ====================
-二、内容框架（五个核心板块）
+二、内容框架（六个核心板块）
 ====================
-请严格按以下五个部分撰写，所有动态必须按照**对标的公司影响重要性由高到低排序**：
+请严格按以下六个部分撰写，所有内容必须围绕「主打产品与服务」展开，动态按对标的公司产品竞争力与商业价值的影响重要性由高到低排序：
 
 0. Hero 总览区（#overview）
-   - 标的名称、证券代码、所属核心行业与时间窗徽章（如：近30日 · 截至 YYYY-MM-DD）
-   - 一段简明扼要的消息面定性总结（50–100字）
-   - 3 个核心指标卡片：
-     * 消息面总体基调（偏多 / 中性偏多 / 中性 / 中性偏空 / 偏空）
-     * 本月最强单一催化剂（一句话点明事件）
-     * 本月最需警惕信号（一句话点明风险）
+   - 标的名称、证券代码、所属核心行业/细分赛道与时间窗徽章（如：近30日 · 截至 YYYY-MM-DD）
+   - 一段简明扼要的产品服务定性总结（80–120字），点明主打产品的核心定位、技术壁垒与当前所处阶段
+   - 4 个核心指标卡片：
+     * 主打产品/服务当前生命周期阶段（导入期 / 成长期 / 成熟期 / 衰退期）
+     * 核心技术壁垒评级（高 / 中高 / 中 / 中低 / 低）
+     * 供应链自主可控程度（高 / 中 / 低）
+     * 最近30日产品相关消息面基调（偏多 / 中性偏多 / 中性 / 中性偏空 / 偏空）
 
-1. 一、公司最近一个月 Top 3 核心动态（#company）
-   - 聚焦：最新财报/业绩预告、重大订单/合同、并购重组、增减持/回购、新品发布/产能变动、管理层人事变动、机构重要研报评级调整等。
-   - 每条动态独立成卡，必须包含：
-     * 排名徽章（TOP 1 / TOP 2 / TOP 3）+ 发生日期 + 影响方向标签（重大利好 / 温和利好 / 中性 / 短期承压 / 重大利空）
-     * 事实摘要（含具体财务/业务数字与信源名称）
-     * 影响深度解析：该事件具体如何影响公司的营收、利润率、现金流或市场情绪
+1. 一、系统架构深度解析（#architecture）
+   - 清晰拆解主打产品的整体系统架构（硬件/软件/服务层、模块划分、关键技术路径）
+   - 使用结构化描述或简化架构图示意（可用文字+图标或表格呈现模块关系）
+   - 重点标注核心模块的技术来源（自研 / 外购 / 合作）、性能指标与差异化点
+   - 说明架构如何支撑产品竞争力与未来扩展性
+
+2. 二、BOM构成与价值占比（#bom）
+   - 详细拆解主打产品的主要BOM构成（关键零部件/原材料/芯片/模组等）
+   - 尽可能给出各主要组成部分的价值占比（或成本占比）估算，并标注数据来源与日期
+   - 用表格呈现：部件名称 | 功能描述 | 估算价值占比 | 主要供应商类型（自产/国内/海外） | 可替代性评估
+   - 分析高价值占比部件对公司毛利率与议价能力的影响
+
+3. 三、供应链依赖分析（#supplychain）
+   - 识别关键物料、核心芯片、关键设备或独家供应商的依赖程度
+   - 区分国内供应链与海外供应链敞口，评估地缘政治、出口管制、关税等风险
+   - 用表格或卡片呈现：关键依赖项 | 依赖程度（高/中/低） | 主要供应商/地区 | 替代进展 | 风险等级
+   - 评估公司在供应链安全与国产替代方面的布局与成效
+
+4. 四、演进路标与技术迭代（#roadmap）
+   - 梳理主打产品的历史版本演进与关键技术节点
+   - 明确未来1–3年产品路标（新版本、新功能、新形态、产能规划、技术升级方向）
+   - 标注已公开的量产时间表、性能目标或客户导入进度（附日期与信源）
+   - 分析路标对市场份额、ASP、毛利率的潜在影响
+
+5. 五、竞争力评估（#competitiveness）
+   - 从技术性能、成本结构、客户粘性、生态壁垒、专利布局、品牌认知等多维度对比主要竞争对手
+   - 用对比表格呈现：维度 | 标的公司 | 主要竞品A | 主要竞品B | 优劣势结论
+   - 给出综合竞争力评分（1–10分）及评分依据
+   - 犀利指出当前最大优势与最大短板
+
+6. 六、最近30天主打产品与服务最新动态（#latest）
+   - 聚焦与主打产品直接相关的动态：新品发布、技术突破、大客户导入/订单、产能爬坡、价格调整、认证进展、竞品对比变化、供应链重大事件等
+   - 按重要性排序，选取Top 3–5条，每条独立成卡，必须包含：
+     * 日期 + 影响方向标签（重大利好 / 温和利好 / 中性 / 短期承压 / 重大利空）
+     * 事实摘要（含具体数字与信源）
+     * 对产品竞争力、收入确认、毛利率或市场份额的影响深度解析
      * 影响力评分条（impact-bar，1–10分）
+   - 附一张「最近30日产品动态影响汇总表」
 
-2. 二、所属行业最近一个月 Top 3 关键动态（#industry）
-   - 明确界定【标的公司】所属细分赛道，筛选近一个月最关键的 3 条行业事件：如行业量价与景气度数据、竞争对手重大战略/价格战动作、上下游原材料/供应链价格异动、技术路线突破等。
-   - 每条动态必须包含：
-     * 日期 + 事件事实 + 信源
-     * 对【标的公司】的横向映射（是抢占对手份额、跟随承压，还是受益于行业贝塔扩散？）
-   - 附带一张简明的“行业动态对标影响对比表”（行业事件 | 涉及主体 | 对标的公司利弊传导 | 影响周期）。
-
-3. 三、强相关国内与国际宏观政策/态势 Top 3（#macro）
-   - **禁止泛泛而谈**，必须筛选与【标的公司】商业模式、成本端、需求端或估值端**直接强相关**的最近一个月国内/国际政策或宏观态势（例如：科技/出海关注关税/出口管制/汇率/美联储利率；消费关注促消费政策/社零/CPI；周期资源关注稳增长财政/发改委供给调控/OPEC/美元走势；金融关注货币政策/降准降息等）。
-   - 兼顾国内与国际维度（至少各涵盖 1 条，共 Top 3）。
-   - 每条明确拆解：**政策/态势要点（附日期与发布机构）** → **传导路径（分子端盈利 vs 分母端估值/汇率）** → **受影响业务敞口评估**。
-
-4. 四、九大动态催化矩阵与未来 30 天跟踪日历（#matrix）
-   - 一张 9 行全量汇总表：类别（公司/行业/宏观） | 日期 | 核心事件 | 影响方向 | 影响强度（1–10） | 核心投资含义
-   - 未来 30 天前瞻观察清单（3–4 个卡片或列表）：接下来一个月需要重点盯盘的财报日、解禁日、行业会议、宏观议息或政策落地窗口。
-   - Footer：数据来源清单、覆盖时间区间、免责声明。
+Footer：数据来源清单、覆盖时间区间、免责声明。
 
 ====================
 三、数据与风格要求
 ====================
-- 严禁出现“近日”、“前段时间”等模糊表述，每条动态尽量精确到具体年月日（如 2026-11-12），并标明权威信源（公司公告、交易所披露、统计局、券商研报、主流财经媒体等）。
-- 利好/利空徽章配色清晰（A股/通用建议用：利好 green 或 amber/red 明确文字标识，避免仅靠颜色产生红绿习惯歧义，务必同时写出文字标签如“利好”、“中性”、“利空”）。
-- 语言凝练专业、逻辑直击投资要点，让交易者 1 分钟内看懂近一个月发生了什么、哪件事最决定股价方向。
+- 严禁出现“近日”、“前段时间”、“据悉”等模糊表述。每条动态、每个数据尽量精确到具体年月日（如 2026-11-12），并标明权威信源（公司公告、交易所披露、年报/半年报/招股书、官方白皮书、权威媒体、券商研报、行业协会数据等）。
+- 利好/利空徽章必须同时使用文字标签（“重大利好”“温和利好”“中性”“短期承压”“重大利空”）+ 明确配色，避免仅靠颜色产生歧义。
+- 所有比例、金额、性能参数、供应商信息必须有据可查；无法获取精确数据时，明确标注“公开信息未披露”或给出合理区间并说明依据，绝不编造。
+- 语言凝练专业、逻辑直击投资要点，让买方分析师在3–5分钟内快速理解：主打产品是什么、怎么构成、供应链卡在哪里、未来怎么演进、当前竞争力如何、最近发生了什么关键变化。
+- 表格与卡片优先，避免大段纯文字；关键结论用加粗或高亮突出。
 
 ====================
 四、占位符替换说明
