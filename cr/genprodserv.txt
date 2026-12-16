@@ -26,560 +26,1387 @@
    - 卡片悬停交互效果（card-interactive）、影响力星级/评分条（impact-bar）
    - 表格支持横向滚动（overflow-x-auto），暗色模式下所有文字与表格边框清晰高对比度
 4. HTML 代码样式与结构参考，视觉专业、信息密度高、逻辑清晰：
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>英伟达（NVDA）产品服务分析_2026-12-16</title>
+<meta name="description" content="美国运通 AXP 产品服务深度研究：支付网络、信用卡、会员奖励、商业支付、AI智能商务、供应链及竞争力分析">
+<title>美国运通（AXP）产品服务分析_2026-12-16</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
   darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        primary: {
-          50: 'hsl(20, 90%, 96%)',
-          100: 'hsl(20, 90%, 90%)',
-          200: 'hsl(20, 90%, 80%)',
-          300: 'hsl(20, 90%, 65%)',
-          400: 'hsl(20, 90%, 55%)',
-          500: 'hsl(20, 90%, 45%)',
-          600: 'hsl(20, 90%, 38%)',
-          700: 'hsl(20, 90%, 30%)',
-          800: 'hsl(20, 90%, 22%)',
-          900: 'hsl(20, 90%, 15%)',
-        },
-        accent: {
-          50: 'hsl(30, 85%, 96%)',
-          100: 'hsl(30, 85%, 90%)',
-          200: 'hsl(30, 85%, 80%)',
-          300: 'hsl(30, 85%, 65%)',
-          400: 'hsl(30, 85%, 55%)',
-          500: 'hsl(30, 85%, 45%)',
-          600: 'hsl(30, 85%, 38%)',
-          700: 'hsl(30, 85%, 30%)',
-          800: 'hsl(30, 85%, 22%)',
-          900: 'hsl(30, 85%, 15%)',
-        }
+  theme: { extend: {
+    colors: {
+      primary: {
+        50:'hsl(20,90%,96%)',100:'hsl(20,90%,90%)',
+        200:'hsl(20,90%,80%)',300:'hsl(20,90%,65%)',
+        400:'hsl(20,90%,55%)',500:'hsl(20,90%,45%)',
+        600:'hsl(20,90%,38%)',700:'hsl(20,90%,30%)',
+        800:'hsl(20,90%,22%)',900:'hsl(20,90%,15%)'
+      },
+      accent: {
+        50:'hsl(30,85%,96%)',100:'hsl(30,85%,90%)',
+        200:'hsl(30,85%,80%)',300:'hsl(30,85%,65%)',
+        400:'hsl(30,85%,55%)',500:'hsl(30,85%,45%)',
+        600:'hsl(30,85%,38%)',700:'hsl(30,85%,30%)',
+        800:'hsl(30,85%,22%)',900:'hsl(30,85%,15%)'
       }
     }
-  }
-}
+  }}
+};
 </script>
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 <script src="https://unpkg.com/lucide@latest"></script>
 <style>
-  html { scroll-behavior: smooth; }
-  #progressBar { transition: width 0.1s ease-out; }
-  .card-interactive { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-  .card-interactive:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
-  .dark .card-interactive:hover { box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3); }
-  .impact-bar { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #f97316, #ea580c); }
-  .dark .border-gray-200 { border-color: #374151; }
-  .dark table { color: #e5e7eb; }
-  .dark th, .dark td { border-color: #4b5563; }
-  .badge-major-positive { background: #16a34a; color: white; }
-  .badge-mild-positive { background: #22c55e; color: white; }
-  .badge-neutral { background: #6b7280; color: white; }
-  .badge-short-pressure { background: #f59e0b; color: white; }
-  .badge-major-negative { background: #dc2626; color: white; }
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+#progressBar{transition:width .1s ease-out}
+.card-interactive{transition:all .3s cubic-bezier(.4,0,.2,1)}
+.card-interactive:hover{transform:translateY(-4px);box-shadow:0 20px 25px -5px rgb(0 0 0/.1),0 8px 10px -6px rgb(0 0 0/.1)}
+.dark .card-interactive:hover{box-shadow:0 20px 25px -5px rgb(0 0 0/.4)}
+.impact-bar{height:8px;border-radius:5px;background:linear-gradient(90deg,#f97316,#ea580c)}
+.bar-blue{background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.bar-green{background:linear-gradient(90deg,#16a34a,#4ade80)}
+.bar-purple{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+.dark .border-gray-200{border-color:#374151}
+.dark table{color:#e5e7eb}
+.dark th,.dark td{border-color:#4b5563}
+.dark .text-gray-600{color:#cbd5e1}
+.dark .text-gray-500{color:#aebaca}
+.dark .text-gray-700{color:#e2e8f0}
+.dark .bg-gray-50{background-color:#111827}
+.dark .bg-white{background-color:#1f2937}
+.badge-major-positive{background:#15803d;color:white}
+.badge-mild-positive{background:#16a34a;color:white}
+.badge-neutral{background:#64748b;color:white}
+.badge-short-pressure{background:#d97706;color:white}
+.badge-major-negative{background:#dc2626;color:white}
+.section-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ea580c;font-weight:700}
+.architecture-node{border:1px solid #d1d5db;border-radius:10px;padding:13px;text-align:center;background:#fff}
+.dark .architecture-node{background:#1f2937;border-color:#4b5563}
+.architecture-arrow{text-align:center;color:#f97316;font-size:22px;font-weight:bold}
+.source-link{color:#ea580c;text-decoration:underline;text-underline-offset:3px}
+.source-link:hover{color:#c2410c}
+table th{white-space:nowrap}
+table td{vertical-align:top;line-height:1.65}
+.timeline-line{border-left:2px solid #f97316;padding-left:22px}
+.timeline-dot{width:12px;height:12px;background:#f97316;border-radius:50%;position:absolute;left:-7px;top:5px}
+@media print{
+ nav,#progressBar,#mobileMenuBtn,.no-print{display:none!important}
+ main{padding-top:0!important}
+ .card-interactive{break-inside:avoid}
+}
 </style>
 </head>
-<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
-<!-- Progress Bar -->
+
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
 <div id="progressBar" class="fixed top-0 left-0 h-1 bg-primary-500 z-50" style="width:0%"></div>
 
-<!-- Nav -->
-<nav class="fixed top-0 left-0 right-0 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 z-40">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between items-center h-14">
-      <div class="flex items-center space-x-2">
-        <i data-lucide="cpu" class="w-6 h-6 text-primary-500"></i>
-        <span class="font-bold text-lg">英伟达 NVDA · 产品服务分析</span>
-      </div>
-      <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
-        <a href="#overview" class="hover:text-primary-500">总览</a>
-        <a href="#architecture" class="hover:text-primary-500">系统架构</a>
-        <a href="#bom" class="hover:text-primary-500">BOM构成</a>
-        <a href="#supplychain" class="hover:text-primary-500">供应链</a>
-        <a href="#roadmap" class="hover:text-primary-500">演进路标</a>
-        <a href="#competitiveness" class="hover:text-primary-500">竞争力</a>
-        <a href="#latest" class="hover:text-primary-500">最新动态</a>
-      </div>
-      <div class="flex items-center space-x-3">
-        <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
-          <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
-          <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
-        </button>
-        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-      </div>
-    </div>
-  </div>
-  <div id="mobileMenu" class="hidden md:hidden border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
-    <div class="px-4 py-3 space-y-2 text-sm">
-      <a href="#overview" class="block py-2 hover:text-primary-500">总览</a>
-      <a href="#architecture" class="block py-2 hover:text-primary-500">系统架构</a>
-      <a href="#bom" class="block py-2 hover:text-primary-500">BOM构成</a>
-      <a href="#supplychain" class="block py-2 hover:text-primary-500">供应链</a>
-      <a href="#roadmap" class="block py-2 hover:text-primary-500">演进路标</a>
-      <a href="#competitiveness" class="block py-2 hover:text-primary-500">竞争力</a>
-      <a href="#latest" class="block py-2 hover:text-primary-500">最新动态</a>
-    </div>
-  </div>
+<nav class="fixed top-0 left-0 right-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 z-40">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<div class="flex items-center gap-2">
+<div class="bg-blue-800 text-white rounded-lg p-2 font-black text-sm">AMEX</div>
+<span class="font-bold text-base md:text-lg">美国运通 <span class="text-primary-500">AXP</span></span>
+</div>
+<div class="hidden xl:flex items-center space-x-5 text-sm font-medium">
+<a href="#overview" class="hover:text-primary-500">总览</a>
+<a href="#architecture" class="hover:text-primary-500">系统架构</a>
+<a href="#bom" class="hover:text-primary-500">成本结构</a>
+<a href="#supplychain" class="hover:text-primary-500">供应链</a>
+<a href="#roadmap" class="hover:text-primary-500">演进路标</a>
+<a href="#competitiveness" class="hover:text-primary-500">竞争力</a>
+<a href="#latest" class="hover:text-primary-500">最新动态</a>
+</div>
+<div class="flex items-center gap-2">
+<button onclick="toggleDarkMode()" aria-label="切换暗色模式" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+<i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+<i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+</button>
+<button id="mobileMenuBtn" class="xl:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+<i data-lucide="menu" class="w-5 h-5"></i>
+</button>
+</div>
+</div>
+</div>
+<div id="mobileMenu" class="hidden xl:hidden border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
+<div class="px-4 py-3 grid grid-cols-2 gap-3 text-sm">
+<a href="#overview">总览</a>
+<a href="#architecture">系统架构</a>
+<a href="#bom">成本结构</a>
+<a href="#supplychain">供应链</a>
+<a href="#roadmap">演进路标</a>
+<a href="#competitiveness">竞争力</a>
+<a href="#latest">最新动态</a>
+</div>
+</div>
 </nav>
 
-<main class="pt-20 pb-16">
-<!-- 0. Hero Overview -->
+<main class="pt-24 pb-16">
+
+<!-- HERO -->
 <section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
-  <div class="flex flex-wrap items-center gap-3 mb-4">
-    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">英伟达 NVIDIA</h1>
-    <span class="px-3 py-1 bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 rounded-full text-sm font-semibold">NVDA</span>
-    <span class="px-3 py-1 bg-accent-100 dark:bg-accent-900 text-accent-700 dark:text-accent-300 rounded-full text-sm">AI加速计算 / 数据中心GPU平台</span>
-    <span class="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-full text-xs">近30日 · 截至 2026-12-16</span>
-  </div>
-  <p class="text-lg text-gray-700 dark:text-gray-300 max-w-4xl leading-relaxed mb-8">
-    英伟达主打产品为数据中心AI加速平台（Blackwell Ultra / GB300 NVL72 与正在量产爬坡的Vera Rubin NVL72），以自研GPU+CPU+互联+软件全栈（CUDA生态）构建“AI工厂”级系统。技术壁垒极高，处于成长期向成熟期过渡的爆发阶段，数据中心业务贡献约90%收入。当前核心矛盾在于先进封装（CoWoS）与HBM产能约束，以及出口管制与客户自研ASIC分流风险。
-  </p>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-    <div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
-      <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-2"><i data-lucide="activity" class="w-4 h-4"></i>生命周期阶段</div>
-      <div class="text-xl font-bold text-primary-600 dark:text-primary-400">成长期</div>
-      <div class="text-xs text-gray-500 mt-1">Vera Rubin刚进入量产爬坡，Blackwell Ultra仍为主力</div>
-    </div>
-    <div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
-      <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-2"><i data-lucide="shield" class="w-4 h-4"></i>核心技术壁垒</div>
-      <div class="text-xl font-bold text-green-600">高</div>
-      <div class="text-xs text-gray-500 mt-1">CUDA生态+全栈系统+先进封装协同</div>
-    </div>
-    <div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
-      <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-2"><i data-lucide="globe" class="w-4 h-4"></i>供应链自主可控</div>
-      <div class="text-xl font-bold text-amber-600">中低</div>
-      <div class="text-xs text-gray-500 mt-1">高度依赖TSMC CoWoS与韩系HBM</div>
-    </div>
-    <div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
-      <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-2"><i data-lucide="trending-up" class="w-4 h-4"></i>近30日消息面基调</div>
-      <div class="text-xl font-bold text-green-600">中性偏多</div>
-      <div class="text-xs text-gray-500 mt-1">Vera Rubin量产加速，但中国出口与黑市扰动并存</div>
-    </div>
-  </div>
+
+<div class="flex flex-wrap gap-2 items-center mb-5">
+<span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 text-xs font-bold">NYSE: AXP</span>
+<span class="px-3 py-1 rounded-full bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-200 text-xs">全球支付网络</span>
+<span class="px-3 py-1 rounded-full bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-xs">近30日 · 截至2026-12-16</span>
+</div>
+
+<h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
+美国运通 <span class="text-blue-700 dark:text-blue-400">American Express</span>
+</h1>
+
+<p class="text-xl font-semibold text-gray-700 dark:text-gray-200 mb-5">
+从高端信用卡走向全球支付、会员权益与智能商务一体化平台
+</p>
+
+<p class="text-base md:text-lg text-gray-600 dark:text-gray-300 leading-8 max-w-5xl mb-8">
+美国运通的核心产品并非单一信用卡，而是由发卡、支付网络、商户收单、会员奖励、消费金融和旅行商务服务构成的闭环生态。其壁垒来自高价值会员、商户网络、交易数据、风险管理与品牌溢价。当前业务处于成熟支付基础设施与AI智能商务新增长曲线并行发展的阶段。
+</p>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="activity" class="w-4 h-4"></i>产品生命周期
+</div>
+<div class="text-2xl font-bold text-blue-600 dark:text-blue-400">成熟期</div>
+<p class="text-xs text-gray-500 mt-2">核心支付网络成熟，AI商务与数字服务处于成长期</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="shield-check" class="w-4 h-4"></i>核心技术壁垒
+</div>
+<div class="text-2xl font-bold text-green-600">高</div>
+<p class="text-xs text-gray-500 mt-2">闭环网络、交易数据、风控与会员生态协同</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="network" class="w-4 h-4"></i>供应链自主可控
+</div>
+<div class="text-2xl font-bold text-amber-600">中</div>
+<p class="text-xs text-gray-500 mt-2">网络和产品设计自主，但依赖外部技术、合作伙伴及支付基础设施</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="trending-up" class="w-4 h-4"></i>近30日消息基调
+</div>
+<div class="text-2xl font-bold text-green-600">中性偏多</div>
+<p class="text-xs text-gray-500 mt-2">AI购物入口、旅行商务与会员生态扩张，但商户诉讼构成压力</p>
+</div>
+</div>
+
+<div class="grid md:grid-cols-3 gap-4">
+<div class="bg-blue-950 text-white rounded-xl p-5">
+<div class="text-xs text-blue-200 mb-2">2025全年 · 年报数据</div>
+<div class="text-3xl font-extrabold">$1.67T</div>
+<div class="text-sm text-blue-100 mt-2">Billed Business · 自营发卡业务交易额</div>
+</div>
+<div class="bg-gray-900 text-white rounded-xl p-5">
+<div class="text-xs text-gray-300 mb-2">2025全年 · 年报数据</div>
+<div class="text-3xl font-extrabold">86.6M</div>
+<div class="text-sm text-gray-300 mt-2">自营发行卡片数量</div>
+</div>
+<div class="bg-primary-700 text-white rounded-xl p-5">
+<div class="text-xs text-orange-100 mb-2">2026 Q3 · 最新季度披露</div>
+<div class="text-3xl font-extrabold">$454B</div>
+<div class="text-sm text-orange-100 mt-2">季度Billed Business，同比增长8%</div>
+</div>
+</div>
+
+<p class="text-xs text-gray-500 mt-4">
+数据来源：American Express 2025 Annual Report，2026-02-06；Q3 2026 Results，2026-10-23。
+<a class="source-link" href="https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm" target="_blank">2025年10-K</a> ·
+<a class="source-link" href="https://www.sec.gov/Archives/edgar/data/4962/000000496226000405/q326exhibit991.htm" target="_blank">2026 Q3业绩公告</a>
+</p>
 </section>
 
-<!-- 1. Architecture -->
+<!-- ARCHITECTURE -->
 <section id="architecture" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
-  <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i data-lucide="layers" class="w-6 h-6 text-primary-500"></i>一、系统架构深度解析</h2>
-  <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
-    <p class="text-gray-700 dark:text-gray-300 mb-4">主打产品已从单芯片GPU演进为<strong>机架级全栈AI工厂系统</strong>。以Vera Rubin NVL72为例，系统由7类核心芯片协同：Rubin GPU（双reticle级die）、Vera CPU（88核自定义Arm）、NVLink 6 Switch、ConnectX-9 SuperNIC、BlueField-4 DPU、Spectrum-6以太网交换机，以及可选的Groq 3 LPU（低延迟解码）。</p>
-    <div class="overflow-x-auto">
-      <table class="w-full text-sm border-collapse">
-        <thead>
-          <tr class="bg-gray-50 dark:bg-gray-700">
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">层级</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">核心模块</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">技术来源</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">关键指标 / 差异化</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">计算层</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">Rubin GPU（2×reticle die）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">自研设计 + TSMC N3制造</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">~3360亿晶体管，288GB HBM4，~50 PFLOPS FP4/GPU，内存带宽~22 TB/s</td>
-          </tr>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">主机CPU</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">Vera CPU</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">自研Arm架构</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">88自定义核，专为agentic AI工具调用与编排优化</td>
-          </tr>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">互联层</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">NVLink 6 + Switch</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">自研</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">单GPU ~3.6 TB/s scale-up，机架级~260 TB/s，72 GPU单一域</td>
-          </tr>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">网络/加速</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">ConnectX-9 / BlueField-4 / Spectrum-6</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">自研（原Mellanox）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">800Gb/s级，DPU卸载与以太网scale-out</td>
-          </tr>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">软件层</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">CUDA / TensorRT-LLM / Dynamo / Nemotron</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">自研生态</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">绝对护城河，开发者锁定与性能调优壁垒极高</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="mt-4 text-sm text-gray-600 dark:text-gray-400">架构支撑竞争力：机架级NVLink域消除多节点通信瓶颈，FP4精度与HBM4带宽针对agentic/长上下文推理优化；扩展性体现在未来Kyber（Rubin Ultra）向更高功率密度与垂直托盘演进。来源：NVIDIA官方公告、GTC 2026材料、公开技术规格（截至2026-12）。</p>
-  </div>
+
+<div class="mb-6">
+<div class="section-label mb-2">01 / SYSTEM ARCHITECTURE</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3">
+<i data-lucide="layers" class="w-7 h-7 text-primary-500"></i>
+一、系统架构深度解析
+</h2>
+<p class="text-sm text-gray-500 mt-2">核心逻辑：会员需求 → 发卡与授信 → 支付网络 → 商户结算 → 奖励与服务 → 数据反馈</p>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-5">美国运通产品生态系统架构</h3>
+
+<div class="grid md:grid-cols-3 gap-3">
+<div class="architecture-node">
+<i data-lucide="user-round" class="w-7 h-7 text-primary-500 mx-auto mb-2"></i>
+<strong>消费者会员</strong>
+<p class="text-xs text-gray-500 mt-2">个人信用卡、签账卡、Platinum、Gold、Centurion</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="briefcase-business" class="w-7 h-7 text-primary-500 mx-auto mb-2"></i>
+<strong>企业客户</strong>
+<p class="text-xs text-gray-500 mt-2">Corporate Card、Business Card、BTA、企业费用管理</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="store" class="w-7 h-7 text-primary-500 mx-auto mb-2"></i>
+<strong>商户与合作发行机构</strong>
+<p class="text-xs text-gray-500 mt-2">商户、收单机构、联名卡伙伴、支付服务商</p>
+</div>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="rounded-xl bg-blue-950 text-white p-5 text-center">
+<div class="text-xs tracking-widest text-blue-200 mb-2">CORE PLATFORM</div>
+<div class="text-xl font-bold">American Express Membership & Payments Platform</div>
+<p class="text-sm text-blue-100 mt-2">会员身份、账户管理、支付授权、交易处理、信用风险及商户关系管理</p>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="grid md:grid-cols-4 gap-3">
+<div class="architecture-node">
+<i data-lucide="credit-card" class="w-6 h-6 mx-auto text-blue-600 mb-2"></i>
+<strong>发卡与授信</strong>
+<p class="text-xs text-gray-500 mt-2">账户、额度、账单、贷款、还款</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="arrow-left-right" class="w-6 h-6 mx-auto text-blue-600 mb-2"></i>
+<strong>支付网络</strong>
+<p class="text-xs text-gray-500 mt-2">授权、清算、结算、跨境支付</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="shield-check" class="w-6 h-6 mx-auto text-blue-600 mb-2"></i>
+<strong>风控与安全</strong>
+<p class="text-xs text-gray-500 mt-2">反欺诈、身份验证、交易监控</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="database" class="w-6 h-6 mx-auto text-blue-600 mb-2"></i>
+<strong>数据与AI</strong>
+<p class="text-xs text-gray-500 mt-2">客户画像、推荐、风险模型</p>
+</div>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="grid md:grid-cols-3 gap-3">
+<div class="architecture-node">
+<strong class="text-primary-600">Membership Rewards</strong>
+<p class="text-xs text-gray-500 mt-2">积分、返现、Amex Offers、会员权益</p>
+</div>
+<div class="architecture-node">
+<strong class="text-primary-600">Travel & Dining</strong>
+<p class="text-xs text-gray-500 mt-2">Amex Travel、Resy、酒店与机场贵宾厅</p>
+</div>
+<div class="architecture-node">
+<strong class="text-primary-600">Business Solutions</strong>
+<p class="text-xs text-gray-500 mt-2">虚拟卡、BTA、@ Work、Center费用管理</p>
+</div>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-xl p-4 text-center">
+<strong class="text-green-800 dark:text-green-300">商业闭环：交易收入 + 年费收入 + 利息收入 + 商户及网络服务收入</strong>
+<p class="text-xs text-gray-600 dark:text-gray-300 mt-2">会员消费带来交易规模，交易数据改善风控与推荐，会员权益刺激消费，商户网络扩张进一步提升卡片使用价值。</p>
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-3 flex items-center gap-2"><i data-lucide="cpu" class="text-primary-500"></i>核心模块拆解</h3>
+<div class="space-y-4 text-sm">
+<div>
+<div class="flex justify-between font-semibold"><span>发卡及账户管理系统</span><span class="text-green-600">核心自营</span></div>
+<p class="text-gray-500 mt-1">管理客户申请、信用评估、账户、额度、账单、还款和会员服务。是客户关系和金融收入的基础。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>支付网络及交易处理</span><span class="text-green-600">核心自营</span></div>
+<p class="text-gray-500 mt-1">连接会员与商户，承担交易授权、清算、结算、交易路由及相关处理。与Visa、Mastercard不同，Amex兼具发卡和网络经营角色。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>信用风险与反欺诈</span><span class="text-green-600">自主技术能力</span></div>
+<p class="text-gray-500 mt-1">结合交易历史、账户行为、信用信息及实时风险信号进行风险决策。其价值直接体现在欺诈损失和坏账控制。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>会员奖励与权益平台</span><span class="text-amber-600">自营+合作</span></div>
+<p class="text-gray-500 mt-1">Membership Rewards、Amex Offers、机场贵宾厅、酒店权益、餐饮预约等形成会员价值体系。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>数字化及AI平台</span><span class="text-amber-600">自研+外部合作</span></div>
+<p class="text-gray-500 mt-1">Amex App、Amex Travel App、AI推荐、智能购物和ACE智能商务支付接口。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-3 flex items-center gap-2"><i data-lucide="workflow" class="text-primary-500"></i>技术路径与差异化</h3>
+<div class="space-y-3 text-sm">
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>① 闭环支付模式</strong>
+<p class="text-gray-500 mt-1">同时经营发卡与支付网络，能够掌握更多会员消费及商户交易信息。</p>
+</div>
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>② 交易数据与风险管理</strong>
+<p class="text-gray-500 mt-1">交易信息反馈到信用风险、欺诈监控和个性化营销，构建持续优化机制。</p>
+</div>
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>③ 会员权益与消费激励</strong>
+<p class="text-gray-500 mt-1">将积分、旅行、餐饮、购物优惠与支付工具绑定，推动交易频次和客户留存。</p>
+</div>
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>④ Agentic Commerce</strong>
+<p class="text-gray-500 mt-1">将支付凭证、安全验证和会员奖励嵌入AI代理购物流程，争夺下一代交易入口。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-xl p-5">
+<h3 class="font-bold text-blue-800 dark:text-blue-300 mb-2">核心架构判断</h3>
+<p class="text-sm leading-7">Amex最重要的资产不是信用卡塑料片，也不是单纯的支付处理技术，而是<strong>发卡、网络、会员和商户之间的双边网络效应</strong>。这一架构使公司能够同时获取年费、交易折扣收入和利息收入，并通过奖励体系增加会员使用频次。但闭环模式也意味着Amex承担更多信用风险、资金成本和会员服务成本。</p>
+</div>
+
+<p class="text-xs text-gray-500 mt-4">来源：American Express 2025 Form 10-K，2026-02-06；公司业务介绍、产品与服务披露。<a class="source-link" href="https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm" target="_blank">SEC原始年报</a></p>
 </section>
 
-<!-- 2. BOM -->
+<!-- BOM -->
 <section id="bom" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
-  <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i data-lucide="package" class="w-6 h-6 text-primary-500"></i>二、BOM构成与价值占比</h2>
-  <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
-    <p class="mb-4 text-gray-700 dark:text-gray-300">以Blackwell B200模块为例（公开估算，2025-2026数据）。总COGS约$6,750（Silicon Analysts / Epoch AI估算），ASP约$30k–$40k，毛利率仍维持极高水平。HBM已超越逻辑die成为最大成本项。</p>
-    <div class="overflow-x-auto">
-      <table class="w-full text-sm border-collapse">
-        <thead>
-          <tr class="bg-gray-50 dark:bg-gray-700">
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">部件名称</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">功能描述</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">估算价值占比</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">主要供应商类型</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">可替代性</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">HBM3e / HBM4</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">高带宽内存（8 stacks，192–288GB）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">~45–50%</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">海外（SK hynix主导，Samsung、Micron）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">低（产能高度集中）</td>
-          </tr>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">CoWoS-L先进封装</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">多die + HBM interposer封装</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">~15–17%（含良率损耗更高）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">海外（TSMC独占主流）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">极低</td>
-          </tr>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">逻辑Die（GPU）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">双~800mm²计算die（TSMC 4NP/N3）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">~12–15%</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">海外（TSMC）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">低</td>
-          </tr>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">基板 / 测试 / 组装</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">有机基板、探针测试、系统组装</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">~20–25%</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">混合（台湾OSAT为主）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">中</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="mt-4 text-sm text-gray-600 dark:text-gray-400"><strong>毛利率影响：</strong>HBM与CoWoS成本占比高且价格弹性低，2026年CoWoS报价曾出现上调压力（公开报道最高约20%）。NVIDIA通过极高ASP与系统销售（含网络/软件）维持~70%+毛利率。Vera Rubin切换至HBM4后，单机架HBM成本可能从约$34万升至$50万–$91万区间（2027合同价情景）。数据来源：Silicon Analysts（2026-03/10）、Epoch AI、The Benchmarque（2026-12-10）。公开信息未披露精确内部BOM，以上为第三方估算。</p>
-  </div>
+
+<div class="section-label mb-2">02 / COST STRUCTURE</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-3">
+<i data-lucide="package" class="w-7 h-7 text-primary-500"></i>
+二、BOM构成与价值占比
+</h2>
+
+<div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl p-5 mb-6">
+<div class="flex gap-3">
+<i data-lucide="info" class="text-amber-600 flex-shrink-0"></i>
+<div>
+<strong class="text-amber-800 dark:text-amber-300">重要口径说明：美国运通属于金融与支付服务企业，不适用传统硬件BOM拆解。</strong>
+<p class="text-sm text-gray-700 dark:text-gray-300 mt-2 leading-6">公司没有公开单笔支付交易所需的服务器、芯片、云服务及实体卡片的完整采购成本。因此，本节以2025年经审计年报中的实际运营费用作为服务成本结构替代指标，不将估算的成本比例伪装成零部件BOM。下表百分比以2025年总运营费用为分母。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-4">2025年核心运营成本结构</h3>
+
+<div class="grid md:grid-cols-2 gap-6">
+<div>
+<div class="text-sm text-gray-500 mb-2">总运营费用</div>
+<div class="text-3xl font-extrabold">$53.178B</div>
+<div class="text-xs text-gray-500 mt-1">2025财年 · 美元</div>
+<div class="mt-6 space-y-5">
+<div>
+<div class="flex justify-between text-sm mb-2"><strong>会员奖励、业务拓展及会员服务</strong><strong>58.15%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:58.15%"></div></div>
+<div class="text-xs text-gray-500 mt-1">$30.923B</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2"><strong>营销费用</strong><strong>11.76%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="bar-blue h-3 rounded-full" style="width:11.76%"></div></div>
+<div class="text-xs text-gray-500 mt-1">$6.252B</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2"><strong>员工薪酬及其他运营费用</strong><strong>30.09%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="bar-purple h-3 rounded-full" style="width:30.09%"></div></div>
+<div class="text-xs text-gray-500 mt-1">$16.003B</div>
+</div>
+</div>
+</div>
+
+<div>
+<div class="text-sm text-gray-500 mb-3">运营成本结构（2025年）</div>
+<div class="relative w-full max-w-sm mx-auto">
+<svg viewBox="0 0 300 220" class="w-full">
+<circle cx="150" cy="110" r="77" fill="none" stroke="#374151" stroke-width="27"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#f97316" stroke-width="27" stroke-dasharray="281 484" stroke-dashoffset="0" transform="rotate(-90 150 110)"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#3b82f6" stroke-width="27" stroke-dasharray="56.8 484" stroke-dashoffset="-281" transform="rotate(-90 150 110)"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#8b5cf6" stroke-width="27" stroke-dasharray="146 484" stroke-dashoffset="-337.8" transform="rotate(-90 150 110)"/>
+<text x="150" y="103" text-anchor="middle" font-size="13" fill="currentColor" font-weight="bold">运营费用</text>
+<text x="150" y="125" text-anchor="middle" font-size="19" fill="currentColor" font-weight="bold">$53.18B</text>
+</svg>
+</div>
+<div class="space-y-2 text-xs">
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-orange-500 rounded-sm"></span>会员奖励及服务 58.15%</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-blue-500 rounded-sm"></span>营销费用 11.76%</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-purple-500 rounded-sm"></span>其他运营费用 30.09%</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 mb-6">
+<h3 class="font-bold mb-4">服务成本与核心资源拆解</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">成本/资源模块</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">具体内容</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">2025年金额</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">总运营费用占比</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">资源属性</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">可替代性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">会员奖励与服务</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">积分、返现、会员权益、业务拓展及客户服务</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">$30.923B</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-primary-600">58.15%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">内部管理+合作商户</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">营销及获客</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">品牌推广、获客奖励、联名卡合作、客户营销</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">$6.252B</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">11.76%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">自营+合作伙伴</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中高</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">技术与其他运营</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">员工、技术、数据、基础设施及其他经营支出</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">$16.003B</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">30.09%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">内部+第三方</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-3">注意：年报披露的第三项是员工薪酬及其他运营费用的合计，不等同于纯技术支出；上述三项均为年报实际运营费用分类。</p>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 mb-6">
+<h3 class="font-bold mb-4">收入结构：真正创造价值的环节</h3>
+<p class="text-sm text-gray-500 mb-4">2025年非利息收入合计$54.865B，以下为其内部构成。</p>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">收入类型</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">2025年收入</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">非利息收入占比</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">商业意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">Discount Revenue</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">$37.401B</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-green-600">68.15%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">交易规模与商户支付手续费变现，核心网络收入</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">Net Card Fees</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">$9.993B</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">18.21%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">会员年费及高端产品定价权</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">Service Fees & Other</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">$7.471B</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">13.61%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">网络合作、外汇、旅行及其他服务收入</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="grid md:grid-cols-2 gap-4 mt-5">
+<div class="p-4 bg-green-50 dark:bg-green-950/30 rounded-lg">
+<strong class="text-green-700 dark:text-green-300">利息收入补充盈利模型</strong>
+<p class="text-sm mt-2">2025年净利息收入$17.364B，来自贷款及其他生息资产扣除资金成本后的净额，不计入上表非利息收入。</p>
+</div>
+<div class="p-4 bg-blue-50 dark:bg-blue-950/30 rounded-lg">
+<strong class="text-blue-700 dark:text-blue-300">综合变现模式</strong>
+<p class="text-sm mt-2">交易手续费、会员年费和净利息收入构成三大收入支柱，降低单一支付处理业务的依赖。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-gray-900 text-white rounded-xl p-6">
+<h3 class="font-bold text-lg mb-3">对毛利率与议价能力的影响</h3>
+<div class="grid md:grid-cols-3 gap-5 text-sm">
+<div>
+<div class="text-orange-400 font-bold mb-2">01 · 会员奖励</div>
+<p class="text-gray-300 leading-6">最大可见运营成本。奖励兑换、积分负债及权益使用率决定会员经济模型的真实回报。权益设计既是护城河，也是成本控制核心。</p>
+</div>
+<div>
+<div class="text-blue-400 font-bold mb-2">02 · 会员年费</div>
+<p class="text-gray-300 leading-6">高端卡年费具有一定定价能力。只要会员感知价值超过年费，价格上调就可能成为收入增长工具。</p>
+</div>
+<div>
+<div class="text-green-400 font-bold mb-2">03 · 交易规模</div>
+<p class="text-gray-300 leading-6">网络交易量增长可以提高既有技术和运营基础设施的利用率，但信用风险、奖励成本和资金成本会抵消部分规模效应。</p>
+</div>
+</div>
+<p class="text-xs text-gray-400 mt-5">来源：American Express 2025 Form 10-K，2026-02-06。所有金额均为公司披露的财务数据，非第三方BOM推算。</p>
+</div>
 </section>
 
-<!-- 3. Supply Chain -->
+<!-- SUPPLY CHAIN -->
 <section id="supplychain" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
-  <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i data-lucide="link" class="w-6 h-6 text-primary-500"></i>三、供应链依赖分析</h2>
-  <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
-    <div class="overflow-x-auto mb-4">
-      <table class="w-full text-sm border-collapse">
-        <thead>
-          <tr class="bg-gray-50 dark:bg-gray-700">
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">关键依赖项</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">依赖程度</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">主要供应商/地区</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">替代进展</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">风险等级</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">CoWoS先进封装</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">极高</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">TSMC（台湾），NVIDIA占~60%产能</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">有限（ASE/Amkor辅助，扩产至2028）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-red-600 font-semibold">高</td>
-          </tr>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">HBM3e/HBM4</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">极高</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">SK hynix（主）、Samsung、Micron（韩/美）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">三家竞争加剧，但整体紧缺</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-red-600 font-semibold">高</td>
-          </tr>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">先进逻辑制程</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">高</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">TSMC N4/N3（台湾）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">几乎无替代（Intel/三星能力有限）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-amber-600 font-semibold">中高</td>
-          </tr>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">基板/ABF材料</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">中高</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">Ajinomoto（日本，~90%介电膜）等</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">缓慢</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-amber-600 font-semibold">中</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="text-sm text-gray-600 dark:text-gray-400"><strong>地缘与政策风险：</strong>美国出口管制持续收紧，NVIDIA已暂停部分对华合规芯片出货（2026-12报道涉及L20、RTX PRO系列等），并引入非美云服务商追踪要求。中国市场数据中心计算收入贡献已显著下降。公司通过扩大TSMC产能锁定、与内存厂长约、外包部分后端组装应对。国产替代在先进封装与HBM领域短期内难以形成有效供给。来源：East Asia Brief（2026-11）、Reuters相关报道、NVIDIA 10-Q披露（2026-12）。</p>
-  </div>
+
+<div class="section-label mb-2">03 / ECOSYSTEM DEPENDENCIES</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6">
+<i data-lucide="network" class="w-7 h-7 text-primary-500"></i>
+三、供应链依赖分析
+</h2>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-5">
+美国运通的供应链不是传统制造业的原材料链条，而是由支付网络基础设施、金融数据处理、技术服务、会员权益合作伙伴和商户生态构成。最重要的依赖不是某一种芯片，而是支付系统稳定性、数据安全、外部合作网络以及金融市场流动性。
+</p>
+
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">关键依赖项</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">依赖程度</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">供应商/合作方及地区</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">替代进展</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">风险等级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">支付网络与通信基础设施</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">极高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">自营Amex网络、外部通信及金融基础设施服务商</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">核心网络自主经营，外部基础设施需要冗余和灾备</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600 font-bold">高</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">云计算与数据处理</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">内部技术平台及第三方技术服务商；具体供应商份额公开信息未披露</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">内部研发与外部技术协作并行</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中高</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">网络安全及身份验证</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">极高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">Amex自主风控、外部安全和身份服务体系</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">自建风控能力与第三方安全工具协同</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600 font-bold">高</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">酒店与旅行服务</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">HRS、Conferma、酒店集团、旅行供应商</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">通过多家酒店、预订及支付伙伴扩展覆盖</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">餐饮与会员权益</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">Resy、Tock及全球酒店、航空、餐饮商户</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">扩大合作餐厅、商户和会员权益网络</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">AI与智能商务</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">OpenAI、AI技术生态及内部Amex Intelligence Platform</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">内部产品能力与外部平台集成</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中高</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">资金与金融市场</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">极高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">存款、债务融资、资本市场及流动性管理</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">多元化融资和资产负债管理</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600 font-bold">高</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-4">说明：依赖程度和风险等级为研究判断，不代表公司公布的供应商采购份额。除明确披露的合作伙伴外，具体技术供应商及其采购占比未公开。</p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold flex items-center gap-2 mb-4"><i data-lucide="globe" class="text-primary-500"></i>国际化依赖风险</h3>
+<div class="space-y-4 text-sm">
+<div>
+<strong>跨境监管和数据合规</strong>
+<p class="text-gray-500 mt-1">不同国家对支付、个人数据、金融消费者保护和反洗钱有不同要求，增加合规和技术运营成本。</p>
+</div>
+<div>
+<strong>支付市场竞争与本地化</strong>
+<p class="text-gray-500 mt-1">部分国际市场存在本地银行卡网络和低费率支付方式，Amex需要通过合作发行和商户拓展扩大接受度。</p>
+</div>
+<div>
+<strong>外部平台依赖</strong>
+<p class="text-gray-500 mt-1">AI购物入口和旅行预订渠道的快速变化，可能改变客户流量分配与支付入口控制权。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold flex items-center gap-2 mb-4"><i data-lucide="shield-alert" class="text-primary-500"></i>供应链与生态最大风险</h3>
+<div class="space-y-3 text-sm">
+<div class="p-3 bg-red-50 dark:bg-red-950/30 rounded-lg">
+<strong class="text-red-700 dark:text-red-300">支付网络中断</strong>
+<p class="text-gray-500 mt-1">系统不可用直接影响交易收入、商户关系与品牌信誉。</p>
+</div>
+<div class="p-3 bg-amber-50 dark:bg-amber-950/30 rounded-lg">
+<strong class="text-amber-700 dark:text-amber-300">数据安全与欺诈</strong>
+<p class="text-gray-500 mt-1">大规模账户和支付数据成为攻击目标，安全事件可能造成监管处罚和客户流失。</p>
+</div>
+<div class="p-3 bg-blue-50 dark:bg-blue-950/30 rounded-lg">
+<strong class="text-blue-700 dark:text-blue-300">会员权益合作成本</strong>
+<p class="text-gray-500 mt-1">酒店、航空和餐饮权益的成本上升，可能压缩会员产品单位经济回报。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-gray-900 text-white rounded-xl p-6">
+<h3 class="font-bold text-lg mb-2">供应链核心判断</h3>
+<p class="text-sm text-gray-300 leading-7">
+Amex真正的供应链优势在于核心支付网络、账户系统和客户关系的自主控制，而不是完全不依赖外部供应商。其最难复制的资源是全球会员、商户及合作权益网络。最值得跟踪的风险则是技术外包集中度、网络安全、金融资金成本以及商户议价能力变化。
+</p>
+</div>
 </section>
 
-<!-- 4. Roadmap -->
+<!-- ROADMAP -->
 <section id="roadmap" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
-  <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i data-lucide="map" class="w-6 h-6 text-primary-500"></i>四、演进路标与技术迭代</h2>
-  <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
-    <div class="space-y-4">
-      <div class="flex gap-4 items-start">
-        <div class="flex-shrink-0 w-28 text-sm font-semibold text-primary-600">2025–中2026</div>
-        <div class="flex-1 text-sm">Blackwell / Blackwell Ultra（B200/B300、GB200/GB300 NVL72）为主力收入来源。288GB HBM3e，机架级性能大幅领先Hopper。</div>
-      </div>
-      <div class="flex gap-4 items-start">
-        <div class="flex-shrink-0 w-28 text-sm font-semibold text-primary-600">2026 Q3–至今</div>
-        <div class="flex-1 text-sm"><strong>Vera Rubin NVL72</strong>进入全量生产与客户出货（NVIDIA称2026年8月开始生产出货，最快一个月达客户；12月称月出货超1000机架）。72×Rubin GPU + 36×Vera CPU，HBM4，NVLink 6。声称相对Grace Blackwell Ultra有显著token成本与能效提升。AWS于2026-12-01左右开放通用可用性。</div>
-      </div>
-      <div class="flex gap-4 items-start">
-        <div class="flex-shrink-0 w-28 text-sm font-semibold text-primary-600">2027 H2</div>
-        <div class="flex-1 text-sm"><strong>Rubin Ultra</strong>（Kyber机架）：多die更大封装、更高HBM容量（公开路线图标称可达1TB级）、更高功率密度（约600kW级机架情景）。垂直计算托盘设计。</div>
-      </div>
-      <div class="flex gap-4 items-start">
-        <div class="flex-shrink-0 w-28 text-sm font-semibold text-primary-600">2028</div>
-        <div class="flex-1 text-sm"><strong>Feynman</strong>架构：新一代GPU + Rosa CPU + 更新LPU/网络，进一步扩大scale-up域（公开材料提及向1152 GPU方向）。</div>
-      </div>
-    </div>
-    <p class="mt-4 text-sm text-gray-600 dark:text-gray-400"><strong>对商业指标影响：</strong>Vera Rubin爬坡有望提升ASP与系统附加值（CPU+网络+软件），同时通过更高能效降低客户TCO，巩固份额。产能与CoWoS/HBM仍是瓶颈。来源：NVIDIA GTC/CES公告、ChipDecoder（2026-12-02）、公司路线图公开材料。</p>
-  </div>
+
+<div class="section-label mb-2">04 / PRODUCT ROADMAP</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6">
+<i data-lucide="map" class="w-7 h-7 text-primary-500"></i>
+四、演进路标与技术迭代
+</h2>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-6">产品演进时间轴</h3>
+<div class="timeline-line space-y-7 ml-3">
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">长期发展 · 传统核心业务</div>
+<h4 class="font-bold">信用卡、签账卡及闭环支付网络</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">建立高端消费者和企业客户的支付服务体系，形成发卡、交易处理、商户网络及会员关系管理的商业模式。核心收入来自交易折扣、卡片年费和贷款利息。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2020—2024 · 会员生态扩张</div>
+<h4 class="font-bold">Membership Rewards、Resy及旅行权益深化</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">通过餐饮、旅行、酒店和消费奖励增加会员价值。会员体系从单纯支付工具逐渐向高端生活方式平台扩展。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2025 · 数字服务升级</div>
+<h4 class="font-bold">Platinum产品更新、Amex Travel App及Center整合</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">公司在2025年更新美国个人和商业Platinum产品，推出Amex Travel App，并通过收购Center强化企业费用管理软件能力。</p>
+<p class="text-xs text-gray-500 mt-2">来源：2025 Annual Report，2026-02-06。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-04-14 · Agentic Commerce</div>
+<h4 class="font-bold">推出ACE开发工具包及智能代理购物保护</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">发布Agentic Commerce Experiences（ACE）Developer Kit，并宣布针对注册智能代理购买的Amex Agent Purchase Protection，开始构建AI代理支付基础设施。</p>
+<a class="source-link text-xs" href="https://www.americanexpress.com/en-us/newsroom/technology-innovation/" target="_blank">Amex Technology & Innovation</a>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-11-17 · 餐饮会员生态</div>
+<h4 class="font-bold">Resy Rewards上线</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">美国纽约率先推出Resy Rewards，符合资格的会员通过Resy Rewards预订并在参与餐厅消费，每美元可获得额外4个Membership Rewards积分。</p>
+<a class="source-link text-xs" href="https://www.americanexpress.com/en-us/newsroom/products-services/resy-rewards-earn-membership-rewards-points/" target="_blank">Resy Rewards官方公告</a>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-12-02 · 智能商务支付</div>
+<h4 class="font-bold">ChatGPT Wallet向更多Amex会员开放</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">符合资格的美国Amex消费者和小企业持卡人可以通过ChatGPT Wallet使用Amex卡完成AI辅助购物。系统采用令牌化支付凭证，购买前由用户审核并批准。</p>
+<a class="source-link text-xs" href="https://www.americanexpress.com/en-us/newsroom/technology-innovation/chatgpt-wallet-expands-to-more-amex-card-members/" target="_blank">官方公告</a>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-12-09 · AI旅行与餐饮</div>
+<h4 class="font-bold">AI个性化旅行和餐饮发现工具</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">Amex推出Wishlist Builder、升级Dining Companion及Resy Recommendations for Upcoming Trips。利用Amex Intelligence Platform和消费洞察，帮助会员个性化发现酒店和餐厅。</p>
+<a class="source-link text-xs" href="https://www.americanexpress.com/en-us/newsroom/technology-innovation/amex-app-ai-discovery-tools-travel-dining-resy/" target="_blank">官方公告</a>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-12-10 · 企业支付</div>
+<h4 class="font-bold">Business Travel Account全球酒店支付扩张</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">通过HRS合作，BTA酒店虚拟支付能力扩展至全球250万家酒店，并增加100多个市场的标准化交易数据和API自动传输能力。</p>
+<a class="source-link text-xs" href="https://www.americanexpress.com/en-us/newsroom/amex-for-business/business-travel-account-expansion/" target="_blank">官方公告</a>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-12-11 · AI商业入口</div>
+<h4 class="font-bold">Amex Offers Plugin正式进入ChatGPT</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">符合资格的美国会员可以在ChatGPT中发现和登记Amex Offers。公司披露2025年Amex Offers在美国有4.64亿次会员登记记录。登记次数不等于实际兑换次数。</p>
+<a class="source-link text-xs" href="https://www.americanexpress.com/en-us/newsroom/technology-innovation/amex-offers-chatgpt-integration/" target="_blank">官方公告</a>
+</div>
+
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">未来1—3年值得跟踪的方向</h3>
+<div class="space-y-4 text-sm">
+<div>
+<div class="flex justify-between mb-1"><strong>AI智能商务与支付</strong><span class="text-green-600">高优先级</span></div>
+<p class="text-gray-500">从AI推荐商品延伸到交易授权、支付和奖励兑换，成为下一代购物入口。</p>
+</div>
+<div>
+<div class="flex justify-between mb-1"><strong>企业虚拟卡和费用管理</strong><span class="text-green-600">高优先级</span></div>
+<p class="text-gray-500">扩大BTA、虚拟卡和Center软件整合，提升企业客户交易份额。</p>
+</div>
+<div>
+<div class="flex justify-between mb-1"><strong>会员个性化权益</strong><span class="text-green-600">高优先级</span></div>
+<p class="text-gray-500">通过AI推荐、Resy和Amex Offers提高会员使用频次及权益利用效率。</p>
+</div>
+<div>
+<div class="flex justify-between mb-1"><strong>国际网络与商户覆盖</strong><span class="text-amber-600">持续推进</span></div>
+<p class="text-gray-500">扩大合作发卡、商户接受度及跨境商务支付场景。</p>
+</div>
+<div>
+<div class="flex justify-between mb-1"><strong>信用风控与资金效率</strong><span class="text-amber-600">持续推进</span></div>
+<p class="text-gray-500">优化风险定价、欺诈识别和资产负债管理，降低坏账和融资成本。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">产品演进对财务指标的传导</h3>
+<div class="space-y-4 text-sm">
+<div class="p-3 rounded-lg bg-green-50 dark:bg-green-950/30">
+<strong class="text-green-700 dark:text-green-300">ASP / 客单价值</strong>
+<p class="text-gray-500 mt-1">高端卡升级与企业支付服务增加客户价值，但AI推荐和奖励活动的转化效果尚待财报验证。</p>
+</div>
+<div class="p-3 rounded-lg bg-blue-50 dark:bg-blue-950/30">
+<strong class="text-blue-700 dark:text-blue-300">收入增长</strong>
+<p class="text-gray-500 mt-1">AI购物入口可能扩大交易规模和优惠使用，BTA扩张有助于提升企业支付渗透率。</p>
+</div>
+<div class="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/30">
+<strong class="text-amber-700 dark:text-amber-300">毛利与运营利润</strong>
+<p class="text-gray-500 mt-1">AI工具提高效率的同时，会员奖励、平台合作、技术投入和营销成本也可能增加。</p>
+</div>
+<div class="p-3 rounded-lg bg-purple-50 dark:bg-purple-950/30">
+<strong class="text-purple-700 dark:text-purple-300">长期竞争壁垒</strong>
+<p class="text-gray-500 mt-1">支付凭证和会员奖励进入AI平台，有机会强化Amex在智能商务交易链中的位置。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-blue-950 text-white rounded-xl p-6">
+<h3 class="font-bold text-lg mb-2">路标判断：Amex的下一阶段不只是卖卡</h3>
+<p class="text-sm text-blue-100 leading-7">
+核心变化是从“消费者先选择商品，再选择支付卡”，向“AI帮助消费者发现商品、选择优惠、调用支付工具并完成交易”演进。Amex若能把支付安全、会员积分和商户优惠嵌入AI代理流程，将有机会在不直接拥有消费者主要流量入口的情况下，继续控制交易变现环节。未来需要验证真实交易量、增量收入和获客成本，而不是只看产品发布数量。
+</p>
+</div>
 </section>
 
-<!-- 5. Competitiveness -->
+<!-- COMPETITIVENESS -->
 <section id="competitiveness" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
-  <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i data-lucide="trophy" class="w-6 h-6 text-primary-500"></i>五、竞争力评估</h2>
-  <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
-    <div class="overflow-x-auto mb-6">
-      <table class="w-full text-sm border-collapse">
-        <thead>
-          <tr class="bg-gray-50 dark:bg-gray-700">
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">维度</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">英伟达</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">AMD（Instinct）</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">自定义ASIC（Google TPU等）</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">结论</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">技术性能（训练/推理）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">领先，机架级优化极强</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">追赶中，部分推理场景接近</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">特定工作负载高效</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">NVIDIA优势明显</td>
-          </tr>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">软件生态</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">CUDA绝对统治</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">ROCm持续改善但仍弱</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">封闭或专用栈</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">NVIDIA护城河最深</td>
-          </tr>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">成本结构</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">高ASP，高毛利</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">相对更具性价比</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">规模后成本优势</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">客户有分流动力</td>
-          </tr>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">客户粘性</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">极高（开发者+系统）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">中</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">高（内部锁定）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">NVIDIA仍主导</td>
-          </tr>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2 font-medium">市场份额（AI加速）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">~65–75%（算力/收入估算）</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">~4–7%</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">合计快速上升</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">份额从高位温和回落</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="grid md:grid-cols-2 gap-4 mb-4">
-      <div class="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800">
-        <div class="font-semibold text-green-700 dark:text-green-400 mb-1">最大优势</div>
-        <p class="text-sm">全栈系统+CUDA生态形成的不可替代开发者与性能壁垒，机架级NVLink域与软件协同远超竞品单芯片思路。</p>
-      </div>
-      <div class="p-4 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800">
-        <div class="font-semibold text-red-700 dark:text-red-400 mb-1">最大短板</div>
-        <p class="text-sm">供应链高度集中于台湾封装与韩系HBM，叠加出口管制与超大规模客户加速自研ASIC，长期份额存在被侵蚀风险。</p>
-      </div>
-    </div>
-    <p class="text-sm"><strong>综合竞争力评分：9.0 / 10</strong>。依据：技术与生态领先幅度仍显著，收入与订单能见度高；扣分项主要为供应链与地缘风险、客户多元化趋势。数据来源：Epoch AI、Silicon Analysts、Jon Peddie Research、公司财报（2026）。</p>
-  </div>
+
+<div class="section-label mb-2">05 / COMPETITIVE POSITION</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6">
+<i data-lucide="trophy" class="w-7 h-7 text-primary-500"></i>
+五、竞争力评估
+</h2>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-4">核心竞争对手对比</h3>
+<p class="text-sm text-gray-500 mb-4">比较对象：Visa、Mastercard及Capital One。前三者的商业模式并不完全相同，尤其Visa和Mastercard主要经营支付网络，而Capital One主要经营银行发卡和消费金融。</p>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">比较维度</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">American Express</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">Visa</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">Mastercard</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">Capital One</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">商业模式</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">发卡+支付网络+会员生态</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">开放支付网络</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">开放支付网络</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">发卡+银行金融服务</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">支付网络规模</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">全球覆盖，偏高价值消费</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">全球规模领先</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">全球规模领先</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">依托Visa、Mastercard等网络</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">高端会员权益</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">极强</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">通过合作发行卡提供</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">通过合作发行卡提供</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">具有高端卡产品</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">商户接受度</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">持续扩展，但地区差异明显</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">极广</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">极广</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">取决于外部网络</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">消费信贷能力</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">较强</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">主要由发行机构承担</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">主要由发行机构承担</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">核心业务之一</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">数据与风控</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">发卡与网络数据结合</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">网络级数据与风控</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">网络级数据与风控</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">银行客户及信贷数据</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">会员客户粘性</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">间接</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">间接</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中高</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">收入来源多样性</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">交易、年费、利息及服务</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">网络服务、数据及增值服务</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">网络服务、数据及增值服务</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">利息及银行手续费</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">核心竞争壁垒评分</h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>品牌及高端会员认知</strong><strong>9.5/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:95%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>会员权益与忠诚度</strong><strong>9.0/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:90%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>支付网络及闭环能力</strong><strong>9.0/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:90%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>交易数据与风险管理</strong><strong>8.5/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:85%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>全球商户接受度</strong><strong>7.5/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:75%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>AI与智能商务生态</strong><strong>7.5/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:75%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>成本控制及规模效率</strong><strong>7.5/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:75%"></div></div>
+</div>
+</div>
+<p class="text-xs text-gray-500 mt-4">以上为研究者主观评分，并非第三方机构公布的量化排名。</p>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">最大优势与最大短板</h3>
+<div class="p-4 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-lg mb-4">
+<div class="font-bold text-green-700 dark:text-green-300 flex gap-2 items-center"><i data-lucide="trending-up"></i>最大优势：闭环会员经济</div>
+<p class="text-sm mt-2 leading-6">Visa和Mastercard的网络规模更大，但Amex能够同时经营发卡、支付、会员权益和客户服务。会员年费、交易手续费和贷款利息形成多层次变现能力。</p>
+</div>
+<div class="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-lg mb-4">
+<div class="font-bold text-red-700 dark:text-red-300 flex gap-2 items-center"><i data-lucide="trending-down"></i>最大短板：商户费率与网络接受度</div>
+<p class="text-sm mt-2 leading-6">Amex的商户接受度并非全球最高，商户折扣费率也存在竞争压力。2026年12月的商户反垄断和解进一步凸显商户议价权风险。</p>
+</div>
+<div class="p-4 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-lg">
+<div class="font-bold text-blue-700 dark:text-blue-300 flex gap-2 items-center"><i data-lucide="zap"></i>最大增长机会：AI智能商务</div>
+<p class="text-sm mt-2 leading-6">如果AI购物代理逐渐成为新的消费入口，Amex有机会把支付令牌、优惠券、积分和风险控制嵌入交易流程，提升交易份额及会员价值。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-4">竞争力综合评分</h3>
+<div class="grid md:grid-cols-3 gap-4">
+<div class="bg-blue-950 text-white rounded-xl p-5 text-center">
+<div class="text-sm text-blue-200">综合竞争力</div>
+<div class="text-5xl font-black my-3">8.7</div>
+<div class="text-sm text-blue-200">/ 10</div>
+<div class="mt-3 text-xs text-blue-100">强会员生态与闭环支付能力</div>
+</div>
+<div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
+<strong class="text-green-600">竞争优势</strong>
+<ul class="text-sm mt-3 space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 高端会员品牌</li>
+<li>• 会员奖励体系</li>
+<li>• 发卡与支付网络协同</li>
+<li>• 多元化收入结构</li>
+<li>• 企业商务支付服务</li>
+</ul>
+</div>
+<div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
+<strong class="text-red-600">扣分因素</strong>
+<ul class="text-sm mt-3 space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 商户接受度低于Visa/Mastercard</li>
+<li>• 奖励与会员权益成本较高</li>
+<li>• 消费信贷周期风险</li>
+<li>• 商户手续费监管风险</li>
+<li>• AI商业化效果尚待验证</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="bg-gray-900 text-white rounded-xl p-6">
+<h3 class="font-bold text-lg mb-3">买方研究结论</h3>
+<p class="text-sm text-gray-300 leading-7">
+美国运通的竞争力不能简单用支付交易量衡量。它的核心是高价值客户的长期关系和多层次货币化能力。Visa、Mastercard更接近全球支付基础设施，Amex更接近将支付网络、消费金融和高端生活方式服务整合起来的会员平台。只要会员愿意支付年费、商户愿意接受其卡片、交易增长能够覆盖奖励和信用风险成本，其商业模式就具有较强韧性。
+</p>
+<p class="text-sm text-orange-300 leading-7 mt-3">
+但必须警惕：会员奖励并非免费护城河，商户支付手续费也不是永远稳定的定价权。2026年商户诉讼和解以及AI支付入口竞争，是未来需要重点验证的两个变量。
+</p>
+</div>
+
 </section>
 
-<!-- 6. Latest 30 days -->
+<!-- LATEST -->
 <section id="latest" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
-  <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i data-lucide="newspaper" class="w-6 h-6 text-primary-500"></i>六、最近30天主打产品与服务最新动态</h2>
-  
-  <div class="space-y-4 mb-8">
-    <!-- Card 1 -->
-    <div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-      <div class="flex flex-wrap items-center gap-2 mb-2">
-        <span class="text-sm font-semibold">2026-12-01 ~ 12-06</span>
-        <span class="badge-major-positive text-xs px-2 py-0.5 rounded-full">重大利好</span>
-      </div>
-      <h3 class="font-bold mb-1">GTC华盛顿：Vera Rubin量产加速 + Kyber Galaxy太空系统 + DSX POD工厂化部署</h3>
-      <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">NVIDIA宣布Vera Rubin月出货超1000机架，AWS已开放通用可用性；与SpaceX合作的Kyber Galaxy（轨道版NVL72）计划2027发射；Foxconn将在休斯顿生产集装箱式DSX POD，14天级部署。同时推出空气冷却Vera RTX PRO Server（2027 H1）。来源：ChipDecoder、EEHerald、NVIDIA官方（2026-12-02前后）。</p>
-      <p class="text-sm text-gray-600 dark:text-gray-400 mb-2"><strong>影响解析：</strong>直接验证Rubin爬坡速度与客户需求强度，扩展至边缘/企业空气冷却与太空场景，强化“AI工厂”叙事与系统ASP。</p>
-      <div class="flex items-center gap-2">
-        <span class="text-xs text-gray-500">影响力</span>
-        <div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2"><div class="impact-bar" style="width:90%"></div></div>
-        <span class="text-xs font-semibold">9/10</span>
-      </div>
-    </div>
 
-    <!-- Card 2 -->
-    <div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-      <div class="flex flex-wrap items-center gap-2 mb-2">
-        <span class="text-sm font-semibold">2026-12-14 ~ 12-16</span>
-        <span class="badge-short-pressure text-xs px-2 py-0.5 rounded-full">短期承压</span>
-      </div>
-      <h3 class="font-bold mb-1">暂停部分对华合规AI芯片出货 + 黑市B300价格飙升</h3>
-      <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">报道称NVIDIA暂停L20、RTX PRO 5000/6000D等对华出货，并取消部分RTX PRO 5500计划；中国黑市B300服务器报价达约270万美元（32台起订）。同时参议员要求撤销部分出口许可。来源：Reuters、The AI Insider、NVIDIA Newswire、Bloomberg相关（2026-12-14至16）。</p>
-      <p class="text-sm text-gray-600 dark:text-gray-400 mb-2"><strong>影响解析：</strong>短期减少中国相关收入贡献，强化合规成本与不确定性；黑市溢价反映真实需求缺口，但亦增加政策审查风险。</p>
-      <div class="flex items-center gap-2">
-        <span class="text-xs text-gray-500">影响力</span>
-        <div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2"><div class="impact-bar" style="width:70%"></div></div>
-        <span class="text-xs font-semibold">7/10</span>
-      </div>
-    </div>
+<div class="section-label mb-2">06 / LATEST DEVELOPMENTS</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-3">
+<i data-lucide="newspaper" class="w-7 h-7 text-primary-500"></i>
+六、最近30天主打产品与服务最新动态
+</h2>
+<p class="text-sm text-gray-500 mb-6">统计区间：2026-11-16 至 2026-12-16。以下按对产品竞争力、收入和商业模式的潜在影响排序。</p>
 
-    <!-- Card 3 -->
-    <div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-      <div class="flex flex-wrap items-center gap-2 mb-2">
-        <span class="text-sm font-semibold">2026-12-15</span>
-        <span class="badge-mild-positive text-xs px-2 py-0.5 rounded-full">温和利好</span>
-      </div>
-      <h3 class="font-bold mb-1">发布Nemotron 3.5 Decision开源决策模型</h3>
-      <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">8B参数开源模型，专为AI agent工具路由、安全检查与消息分诊优化，声称在5–10B参数区间延迟最低（约18ms中位数，RTX PRO 6000测试）。已上线Hugging Face等平台。来源：NVIDIA、Tech in Asia（2026-12-15）。</p>
-      <p class="text-sm text-gray-600 dark:text-gray-400 mb-2"><strong>影响解析：</strong>强化软件与模型层护城河，降低agentic工作负载对纯算力的依赖，提升平台粘性与生态价值。</p>
-      <div class="flex items-center gap-2">
-        <span class="text-xs text-gray-500">影响力</span>
-        <div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2"><div class="impact-bar" style="width:65%"></div></div>
-        <span class="text-xs font-semibold">6.5/10</span>
-      </div>
-    </div>
+<div class="space-y-5 mb-8">
 
-    <!-- Card 4 -->
-    <div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-      <div class="flex flex-wrap items-center gap-2 mb-2">
-        <span class="text-sm font-semibold">2026-12-08 ~ 12-09</span>
-        <span class="badge-mild-positive text-xs px-2 py-0.5 rounded-full">温和利好</span>
-      </div>
-      <h3 class="font-bold mb-1">AWS EC2 P7系列Vera Rubin实例全面可用</h3>
-      <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">72-GPU UltraServer报价约$2,082.96/小时（北弗吉尼亚），八GPU实例约$206.67/小时。标志着Rubin从早期客户扩展到更广泛云租户。来源：NVIDIA Newswire、AWS相关公告（2026-12-08）。</p>
-      <p class="text-sm text-gray-600 dark:text-gray-400 mb-2"><strong>影响解析：</strong>加速收入确认与市场教育，验证大规模部署可行性。</p>
-      <div class="flex items-center gap-2">
-        <span class="text-xs text-gray-500">影响力</span>
-        <div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2"><div class="impact-bar" style="width:75%"></div></div>
-        <span class="text-xs font-semibold">7.5/10</span>
-      </div>
-    </div>
-  </div>
+<!-- EVENT 1 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-11</span>
+<span class="badge-major-positive text-xs px-2 py-1 rounded-full">重大利好</span>
+<span class="text-xs text-gray-500">AI购物入口与会员优惠生态</span>
+</div>
+<h3 class="text-lg font-bold mb-3">Amex Offers正式进入ChatGPT：将会员优惠植入AI购物决策流程</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+美国运通宣布推出Amex Offers Plugin，符合资格的美国会员可以直接在ChatGPT中查询、发现和登记适用优惠。AI能够根据用户正在探索的购物需求推荐相关优惠。会员完成登记后，仍须使用符合条件的Amex卡在指定商户完成合格消费，才能获得优惠。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">2025年美国Amex Offers</div>
+<div class="text-2xl font-bold text-primary-600">4.64亿</div>
+<div class="text-xs text-gray-500">会员登记次数</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">新渠道</div>
+<div class="text-lg font-bold">ChatGPT Plugin</div>
+<div class="text-xs text-gray-500">优惠发现与登记入口</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">产品逻辑</div>
+<div class="text-lg font-bold">AI+优惠+支付</div>
+<div class="text-xs text-gray-500">从消费意图到支付</div>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>商业影响：</strong>这一动作的价值高于普通营销合作。Amex有机会在消费者尚未决定购买哪种商品时介入，通过优惠推荐影响最终消费选择，并把交易导向自己的支付网络。其潜在收益包括提升卡片使用频次、Amex Offers兑换和会员留存。风险在于4.64亿次登记并不代表4.64亿笔交易，实际增量消费、兑换率和营销成本尚未披露。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:96%"></div></div>
+<strong class="text-sm">9.6/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：American Express Newsroom，2026-12-11。<a class="source-link" href="https://www.americanexpress.com/en-us/newsroom/technology-innovation/amex-offers-chatgpt-integration/" target="_blank">查看官方公告</a></p>
+</div>
 
-  <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
-    <h3 class="font-bold mb-3">最近30日产品动态影响汇总表</h3>
-    <div class="overflow-x-auto">
-      <table class="w-full text-sm border-collapse">
-        <thead>
-          <tr class="bg-gray-50 dark:bg-gray-700">
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">日期</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">事件</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">方向</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">核心影响</th>
-            <th class="border border-gray-200 dark:border-gray-600 px-3 py-2 text-left">评分</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">2026-12-01/06</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">GTC DC：Rubin量产+太空+POD</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">重大利好</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">爬坡验证+新场景</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">9</td>
-          </tr>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">2026-12-08</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">AWS Rubin实例GA</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">温和利好</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">收入与采用加速</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">7.5</td>
-          </tr>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">2026-12-14/16</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">对华出货暂停+黑市涨价</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">短期承压</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">收入扰动+政策风险</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">7</td>
-          </tr>
-          <tr>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">2026-12-15</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">Nemotron 3.5 Decision发布</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">温和利好</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">软件生态强化</td>
-            <td class="border border-gray-200 dark:border-gray-600 px-3 py-2">6.5</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+<!-- EVENT 2 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-09</span>
+<span class="badge-major-positive text-xs px-2 py-1 rounded-full">重大利好</span>
+<span class="text-xs text-gray-500">AI旅行与餐饮服务</span>
+</div>
+<h3 class="text-lg font-bold mb-3">推出AI个性化旅行和餐饮发现工具：Amex Intelligence Platform成为新增长抓手</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+美国运通发布一系列AI驱动的旅行与餐饮发现工具，覆盖Amex Travel App和Amex App。主要包括Wishlist Builder、升级后的Dining Companion以及Resy Recommendations for Upcoming Trips。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<strong>Wishlist Builder</strong>
+<p class="text-xs text-gray-500 mt-1">自然语言描述旅行偏好，生成酒店推荐和收藏列表。</p>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<strong>Dining Companion</strong>
+<p class="text-xs text-gray-500 mt-1">通过自然语言搜索餐厅，并提供推荐理由和可预订信息。</p>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<strong>Resy Recommendations</strong>
+<p class="text-xs text-gray-500 mt-1">根据会员已预订的美国国内旅行推荐目的地餐厅。</p>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>商业影响：</strong>Amex正在将消费洞察、会员偏好和旅游餐饮资源连接起来。AI推荐如果能够提高酒店预订、餐厅预订和旅行支付转化率，将进一步强化Amex Travel与Resy的商业价值。尤其重要的是，Amex Intelligence Platform使用聚合消费行为等信息进行个性化推荐，使会员数据成为区别于一般AI搜索产品的竞争资产。当前尚无官方披露的新增订单、转化率或收入贡献。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:92%"></div></div>
+<strong class="text-sm">9.2/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：American Express Newsroom，2026-12-09。<a class="source-link" href="https://www.americanexpress.com/en-us/newsroom/technology-innovation/amex-app-ai-discovery-tools-travel-dining-resy/" target="_blank">查看官方公告</a></p>
+</div>
+
+<!-- EVENT 3 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-10</span>
+<span class="badge-mild-positive text-xs px-2 py-1 rounded-full">温和利好</span>
+<span class="text-xs text-gray-500">企业支付与费用管理</span>
+</div>
+<h3 class="text-lg font-bold mb-3">BTA全球酒店支付覆盖扩展至250万家：企业虚拟卡及数据服务升级</h3>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-7 mb-4">
+美国运通宣布升级Business Travel Account with Virtual Payments（BTA），通过与HRS合作，将酒店虚拟支付能力扩展至250万家全球酒店。服务还包括100多个全球市场的标准化旅行交易数据、API自动传输以及通过@ Work管理虚拟卡。
+</p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-2xl font-bold text-primary-600">250万</div>
+<div class="text-xs text-gray-500">全球酒店物业</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-2xl font-bold text-primary-600">100+</div>
+<div class="text-xs text-gray-500">全球市场</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-lg font-bold">Virtual Card</div>
+<div class="text-xs text-gray-500">虚拟支付</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-lg font-bold">API</div>
+<div class="text-xs text-gray-500">数据自动传输</div>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>商业影响：</strong>企业旅行支付的价值不只是完成付款，还包括费用归集、员工身份管理、成本中心编码和自动对账。通过虚拟卡及数据API，Amex能够深入企业财务流程，提高企业客户迁移成本，并有机会扩大BTA交易量。需要注意，250万是HRS平台截至2026年12月的符合条件可预订物业数量，并不等于250万家已经完成Amex支付接入或产生实际交易的酒店。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:86%"></div></div>
+<strong class="text-sm">8.6/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：American Express Newsroom，2026-12-10。<a class="source-link" href="https://www.americanexpress.com/en-us/newsroom/amex-for-business/business-travel-account-expansion/" target="_blank">查看官方公告</a></p>
+</div>
+
+<!-- EVENT 4 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-02</span>
+<span class="badge-mild-positive text-xs px-2 py-1 rounded-full">温和利好</span>
+<span class="text-xs text-gray-500">Agentic Commerce与支付令牌</span>
+</div>
+<h3 class="text-lg font-bold mb-3">ChatGPT Wallet扩大会员覆盖：Amex卡进入AI代理购物支付流程</h3>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-7 mb-4">
+美国运通宣布，ChatGPT Wallet向更多符合资格的美国Plus订阅用户开放。用户可以让AI代理浏览商品、准备购物车，再由用户审查和批准购买。此次扩展建立在2026年11月13日与ChatGPT Pro用户开展的初始集成基础上。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<strong>支付凭证</strong>
+<p class="text-xs text-gray-500 mt-1">令牌化支付凭证保护卡信息。</p>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<strong>交易验证</strong>
+<p class="text-xs text-gray-500 mt-1">执行验证和风险检查。</p>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<strong>用户授权</strong>
+<p class="text-xs text-gray-500 mt-1">购买前由会员审核并批准。</p>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>商业影响：</strong>这是支付行业从传统线上结账向AI代理交易演进的重要信号。Amex的优势是将原有支付凭证、会员奖励和交易保护带入AI购物环境。其风险则在于用户可能逐渐把购物决策交给AI平台，支付公司需要与AI入口争夺客户关系和交易数据。当前服务覆盖范围仍受美国地区、账户资格和支持卡种限制。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:84%"></div></div>
+<strong class="text-sm">8.4/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：American Express Newsroom，2026-12-02。<a class="source-link" href="https://www.americanexpress.com/en-us/newsroom/technology-innovation/chatgpt-wallet-expands-to-more-amex-card-members/" target="_blank">查看官方公告</a></p>
+</div>
+
+<!-- EVENT 5 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-09</span>
+<span class="badge-short-pressure text-xs px-2 py-1 rounded-full">短期承压</span>
+<span class="text-xs text-gray-500">商户手续费与网络规则</span>
+</div>
+<h3 class="text-lg font-bold mb-3">同意支付1.8亿美元商户集体诉讼和解：商户议价权可能增强</h3>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-7 mb-4">
+Reuters于2026年12月9日报道，美国运通同意支付1.8亿美元，以和解两起美国商户集体诉讼。诉讼涉及商户接受Amex支付时受到的反引导规则。拟议和解包括向符合条件的商户提供赔偿，并调整部分商户规则，使商户更容易对Amex交易收取附加费，或在短期促销中推广其他支付产品。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-xs text-gray-500">拟议和解金额</div>
+<div class="text-2xl font-bold text-red-600">$180M</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-xs text-gray-500">影响对象</div>
+<div class="text-lg font-bold">美国商户</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-xs text-gray-500">法律状态</div>
+<div class="text-lg font-bold text-amber-600">待司法批准</div>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>商业影响：</strong>这不是单纯的一次性诉讼成本。更值得关注的是商户未来能否更容易引导消费者使用手续费更低的支付方式。如果相关规则调整削弱Amex对商户端的议价能力，长期可能影响Discount Revenue的增长及交易份额。公司表示不承认相关指控，并认为自身具有有力抗辩理由；现有规则在法院最终批准前仍继续有效。因此，不能将拟议和解视为已经完成的规则变化。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:88%"></div></div>
+<strong class="text-sm">8.8/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：Reuters，2026-12-09。<a class="source-link" href="https://www.reuters.com/legal/government/american-express-agrees-pay-180-million-merchant-class-action-settlement-2026-12-09/" target="_blank">查看Reuters报道</a> · <a class="source-link" href="https://news.bloomberglaw.com/class-action/american-express-agrees-to-180-million-merchant-antitrust-deal" target="_blank">Bloomberg Law</a></p>
+</div>
+
+</div>
+
+<!-- SUMMARY TABLE -->
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
+<h3 class="font-bold text-lg mb-4">最近30日产品动态影响汇总表</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">日期</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">事件</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">方向</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">核心影响</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">评分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">12-11</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">Amex Offers进入ChatGPT</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">重大利好</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">拓展AI购物入口，促进优惠和支付闭环</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">9.6</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">12-09</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">AI旅行及餐饮发现工具</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">重大利好</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">会员数据与预订场景深度整合</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">9.2</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">12-10</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">BTA扩展至250万酒店</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">温和利好</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">扩大企业支付覆盖与数据服务能力</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">8.6</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">12-02</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">ChatGPT Wallet扩展</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">温和利好</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">支付令牌嵌入AI代理购物流程</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">8.4</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">12-09</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">商户集体诉讼和解</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-semibold">短期承压</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">商户议价权及折扣收入长期风险</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">8.8</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-3">影响力评分是研究者对潜在战略及商业影响的主观评估，不代表股价影响幅度，也不代表财务结果已经实现。</p>
+</div>
 </section>
 
-<!-- Footer -->
+<!-- FINAL VIEW -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+<div class="rounded-2xl bg-gradient-to-br from-blue-950 via-gray-900 to-primary-900 text-white p-6 md:p-9">
+<div class="text-xs tracking-widest text-orange-300 font-bold mb-3">FINAL INVESTMENT RESEARCH VIEW</div>
+<h2 class="text-2xl md:text-3xl font-extrabold mb-6">美国运通：真正的产品是会员关系，真正的护城河是支付闭环</h2>
+
+<div class="grid md:grid-cols-3 gap-5">
+<div>
+<div class="text-orange-300 font-bold mb-2">核心价值</div>
+<p class="text-sm text-gray-200 leading-7">通过高端会员、商户网络、支付交易和消费金融建立多层次商业模式。品牌和会员关系是最重要的无形资产。</p>
+</div>
+<div>
+<div class="text-orange-300 font-bold mb-2">增长引擎</div>
+<p class="text-sm text-gray-200 leading-7">AI购物、智能支付、企业虚拟卡、旅行餐饮服务及会员权益数字化，有望提高现有生态的交易转化效率。</p>
+</div>
+<div>
+<div class="text-orange-300 font-bold mb-2">主要风险</div>
+<p class="text-sm text-gray-200 leading-7">商户手续费压力、会员奖励成本、信贷周期、数据安全、竞争对手网络规模及AI平台入口控制权。</p>
+</div>
+</div>
+
+<div class="border-t border-gray-600 mt-7 pt-6">
+<h3 class="font-bold mb-3">未来四项关键验证指标</h3>
+<div class="grid sm:grid-cols-2 gap-3 text-sm">
+<div class="p-3 rounded-lg bg-white/10">01 · Billed Business增长是否持续高于名义消费增长</div>
+<div class="p-3 rounded-lg bg-white/10">02 · Net Card Fees能否持续增长且会员留存稳定</div>
+<div class="p-3 rounded-lg bg-white/10">03 · Card Member Rewards成本增长是否可控</div>
+<div class="p-3 rounded-lg bg-white/10">04 · AI及企业支付是否形成可验证的新增交易收入</div>
+</div>
+<p class="text-sm text-orange-200 mt-6 leading-7">
+最终判断：Amex不是简单的信用卡公司，而是具有金融属性的全球会员支付平台。它的长期价值取决于能否持续把会员关系转化为交易规模、年费定价权和高质量信用资产，同时避免商户议价和奖励成本侵蚀利润。
+</p>
+</div>
+</section>
+
+<!-- SOURCES -->
 <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-gray-200 dark:border-gray-700">
-  <div class="text-sm text-gray-600 dark:text-gray-400 space-y-2">
-    <p><strong>数据来源清单：</strong>NVIDIA官方公告与产品页、GTC 2026材料、公司10-Q/财报披露、Silicon Analysts、Epoch AI、ChipDecoder、EEHerald、The Benchmarque、Reuters、Bloomberg、Jon Peddie Research、FourWeekMBA等公开信息（截至2026-12-16）。</p>
-    <p><strong>覆盖时间区间：</strong>主打产品架构与路标覆盖2025–2028；最新动态聚焦2026-11-16至2026-12-16。</p>
-    <p><strong>免责声明：</strong>本报告仅供研究参考，不构成投资建议。所有财务、性能、成本与供应商数据来自公开第三方估算或公司披露，可能存在误差或后续修正。投资者应独立核实并承担决策风险。</p>
-    <p class="text-xs pt-2">生成日期：2026-12-16（北京时间） · 英伟达产品服务分析</p>
-  </div>
+
+<h3 class="font-bold text-lg mb-4">数据来源与研究依据</h3>
+<div class="grid md:grid-cols-2 gap-4 text-sm mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">公司及监管披露</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• <a class="source-link" href="https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm" target="_blank">American Express 2025 Form 10-K</a>，2026-02-06。</li>
+<li>• <a class="source-link" href="https://www.sec.gov/Archives/edgar/data/4962/000000496226000405/q326exhibit991.htm" target="_blank">American Express Q3 2026 Results</a>，2026-10-23。</li>
+<li>• <a class="source-link" href="https://www.americanexpress.com/en-us/newsroom/products-services/" target="_blank">Amex Products & Services</a>。</li>
+<li>• <a class="source-link" href="https://www.americanexpress.com/en-us/newsroom/technology-innovation/" target="_blank">Amex Technology & Innovation</a>。</li>
+</ul>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">最近30日产品与服务动态</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• Amex Offers Plugin，2026-12-11。</li>
+<li>• AI Travel & Dining，2026-12-09。</li>
+<li>• Business Travel Account，2026-12-10。</li>
+<li>• ChatGPT Wallet，2026-12-02。</li>
+<li>• Resy Rewards，2026-11-17。</li>
+<li>• Reuters商户诉讼和解报道，2026-12-09。</li>
+</ul>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">竞争对手及行业参考</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• <a class="source-link" href="https://annualreport.visa.com/financials/default.aspx" target="_blank">Visa Annual Report</a>。</li>
+<li>• <a class="source-link" href="https://www.mastercard.com" target="_blank">Mastercard官方资料</a>。</li>
+<li>• <a class="source-link" href="https://www.capitalone.com" target="_blank">Capital One官方资料</a>。</li>
+<li>• <a class="source-link" href="https://www.sec.gov/edgar/search/" target="_blank">SEC EDGAR监管披露数据库</a>。</li>
+</ul>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">数据使用说明</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 财务数据以公司年报及季度业绩披露为准。</li>
+<li>• 产品信息以公司官方公告为主要依据。</li>
+<li>• 诉讼信息引用Reuters等外部媒体。</li>
+<li>• 成本比例为公开财务科目计算，不是传统硬件BOM。</li>
+<li>• 竞争力及影响力评分属于研究者判断。</li>
+</ul>
+</div>
+</div>
+
+<div class="bg-gray-100 dark:bg-gray-800 rounded-xl p-5 text-sm text-gray-600 dark:text-gray-300 leading-7">
+<strong>覆盖时间区间：</strong>公司产品架构和财务分析以2025年年报及截至2026年12月16日已公开资料为基础；最近30日动态覆盖2026-11-16至2026-12-16。2026 Q4及2026全年财务数据在本报告截止时尚未作为已披露数据使用。
+
+<br><br>
+<strong>免责声明：</strong>本报告仅供金融研究和信息参考，不构成证券投资建议。产品竞争力、成本占比及影响力评分包含研究判断。第三方合作关系不代表独家供应关系。历史财务数据不代表未来业绩，投资者应结合最新监管披露、估值、市场环境及自身风险承受能力独立决策。
+</div>
+
+<div class="flex flex-wrap justify-between items-center gap-3 py-6 text-xs text-gray-500">
+<span>AMERICAN EXPRESS · PRODUCT & SERVICES RESEARCH</span>
+<span>生成日期：2026-12-16（北京时间）</span>
+<span>NYSE: AXP</span>
+</div>
+
 </footer>
 </main>
 
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-  // Init
-  AOS.init({ duration: 600, once: true });
-  lucide.createIcons();
+AOS.init({duration:650,once:true,offset:60});
+lucide.createIcons();
 
-  // Progress bar
-  window.addEventListener('scroll', () => {
-    const h = document.documentElement;
-    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
-    document.getElementById('progressBar').style.width = pct + '%';
-  });
+window.addEventListener('scroll',()=>{
+ const h=document.documentElement;
+ const max=h.scrollHeight-h.clientHeight;
+ const pct=max>0?(h.scrollTop/max)*100:0;
+ document.getElementById('progressBar').style.width=pct+'%';
+});
 
-  // Dark mode
-  function toggleDarkMode() {
-    document.documentElement.classList.toggle('dark');
-    localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-  }
-  if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    document.documentElement.classList.add('dark');
-  }
+function toggleDarkMode(){
+ document.documentElement.classList.toggle('dark');
+ try{
+  localStorage.setItem('theme',
+   document.documentElement.classList.contains('dark')?'dark':'light');
+ }catch(e){}
+}
 
-  // Mobile menu
-  document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-    document.getElementById('mobileMenu').classList.toggle('hidden');
-  });
-  document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => {
-    document.getElementById('mobileMenu').classList.add('hidden');
-  }));
+try{
+ const saved=localStorage.getItem('theme');
+ if(saved==='dark'||(!saved&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+  document.documentElement.classList.add('dark');
+ }
+}catch(e){}
+
+document.getElementById('mobileMenuBtn').addEventListener('click',()=>{
+ document.getElementById('mobileMenu').classList.toggle('hidden');
+});
+
+document.querySelectorAll('#mobileMenu a').forEach(a=>{
+ a.addEventListener('click',()=>{
+  document.getElementById('mobileMenu').classList.add('hidden');
+ });
+});
 </script>
 </body>
 </html>
-
 
 ====================
 二、内容框架（六个核心板块）
